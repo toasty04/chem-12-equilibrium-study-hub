@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#162440">
+<title>Hebden exercises and worked solutions · Chem 12</title>
+<link rel="stylesheet" href="./course.css">
+<style>
+  :root { --line: #d5ddec; --muted: #485670; --purple: #50449f; --panel: #fff; }
+  body { line-height: 1.6; }
+  header { gap: 16px; }
+  header a:last-child { font-weight: 650; }
+  .intro { display: block; padding: clamp(24px, 5vw, 50px); }
+  .intro h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.08; }
+  .intro p:last-child { max-width: 65ch; }
+  .jump { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+  .jump label { display: grid; gap: 4px; font-weight: 650; }
+  .jump input { min-width: min(270px, 72vw); padding: 9px 12px; border: 1px solid #a9b6cb; border-radius: 8px; font: inherit; }
+  #matches { color: var(--muted); margin: 0 0 6px; }
+  .section-links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 16px 0 28px; }
+  .section-links a { border: 1px solid var(--line); padding: 5px 10px; background: var(--panel); border-radius: 7px; font-size: .9rem; }
+  h2 { margin-bottom: 6px; }
+  .pages { color: var(--muted); margin-top: 0; margin-bottom: 16px; }
+  .exercise { display: block; border: 1px solid var(--line); border-radius: 14px; margin: 0 0 14px; padding: clamp(15px, 3vw, 24px); scroll-margin-top: 20px; overflow-wrap: anywhere; }
+  .exercise:target { outline: 3px solid #7567c6; outline-offset: 2px; }
+  .exercise h3 { font-size: clamp(19px, 3vw, 23px); margin: 0; }
+  .exercise h3 a { color: var(--purple); margin-right: .15em; }
+  .prompts { list-style: none; padding: 0; margin: 12px 0; }
+  .prompts li + li { margin-top: 6px; }
+  .optional { color: #3e6034; background: #eaf4e4; padding: 2px 6px; border-radius: 4px; font-size: .85em; }
+  .source-note { border-left: 3px solid #c39a47; padding-left: 12px; font-size: .92rem; }
+  details { border-top: 1px solid var(--line); padding-top: 9px; }
+  summary { cursor: pointer; color: var(--purple); font-weight: 700; }
+  .part h4 { margin: 14px 0 6px; }
+  .part ol { padding-left: 24px; margin: 10px 0 8px; }
+  .part li + li { margin-top: 6px; }
+  .part + .part { margin-top: 16px; }
+  .answer { background: #edf6f2; border-left: 3px solid #287966; padding: 8px 11px; margin: 8px 0 0; }
+  .answer strong { margin-right: .35em; }
+  .source-list { color: var(--muted); font-size: .93rem; }
+  :focus-visible { outline: 3px solid #b67c12; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  @media print {
+    header, .jump, .section-links { display: none; }
+    main { max-width: none; padding: 0; }
+    .intro { padding: 0; background: white; color: black; }
+    .intro p:last-child { color: inherit; }
+    article { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html"><b>⇌</b> CHEMISTRY 12</a><a href="./unit4.html#homework">Unit 4 homework</a></header>
+<main>
+  <div class="intro">
+    <h1>Hebden exercises and worked solutions</h1>
+    <p>Try each question, then open its solution for the setup, working and result. Questions use the workbook’s numbering and are written in our own words.</p>
+  </div>
+  <div class="jump" hidden>
+    <label>Find a question by number or topic <input id="question-search" type="search" placeholder="e.g. 96 or titration"></label>
+    <p id="matches" role="status"></p>
+  </div>
+<nav class="section-links" aria-label="Exercise topics"><a href="#foundations">Acid–base foundations</a><a href="#strength">Strength, water and equilibrium constants</a><a href="#transfer">Proton transfer and equilibrium direction</a><a href="#ph">pH, pOH and neutralization</a><a href="#ice">Weak acids, weak bases and ICE</a><a href="#titration">Titration calculations</a><a href="#indicators">Indicators and primary standards</a><a href="#curves">Titration curves and half-equivalence</a></nav>
+  <section class="exercise-group" id="foundations" aria-labelledby="foundations-title">
+    <h2 id="foundations-title">Acid–base foundations</h2>
+    <p class="pages">Hebden pp. 110–121</p>
+    <article class="exercise" id="q1" data-number="1">
+      <h3><a href="#q1" aria-label="Link to exercise 1">#1</a> Recognizing acids, bases and salts</h3>
+      <ul class="prompts"><li><b>(a) </b>Classify KNO₃ as an acid, a base, a salt or none of these.</li><li><b>(b) </b>Classify HC₂H₃O₂ as an acid, a base, a salt or none of these.</li><li><b>(c) </b>Classify CH₄ as an acid, a base, a salt or none of these.</li><li><b>(d) </b>Classify LiOH as an acid, a base, a salt or none of these.</li><li><b>(e) </b>Classify H₂CO₃ as an acid, a base, a salt or none of these.</li><li><b>(f) </b>Classify Na₂CO₃ as an acid, a base, a salt or none of these.</li><li><b>(g) </b>Classify Ba(OH)₂ as an acid, a base, a salt or none of these.</li><li><b>(h) </b>Classify SO₂ as an acid, a base, a salt or none of these.</li></ul>
+      
+      <details><summary>Show worked solution for #1</summary><div class="part"><h4>Part (a)</h4><ol><li>K⁺ pairs with nitrate, NO₃⁻.</li></ol><p class="answer"><strong>Result</strong> KNO₃ is classified as salt.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Recognize acetic acid, CH₃COOH. Its carboxyl group donates H⁺ to water.</li></ol><p class="answer"><strong>Result</strong> HC₂H₃O₂ is classified as acid.</p></div><div class="part"><h4>Part (c)</h4><ol><li>The H atoms are bonded to carbon. Methane does not supply H₃O⁺ or OH⁻ in water and is molecular.</li></ol><p class="answer"><strong>Result</strong> CH₄ is classified as none of these.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Dissociation produces Li⁺ and OH⁻.</li></ol><p class="answer"><strong>Result</strong> LiOH is classified as base.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Carbonic acid transfers a proton to water, forming HCO₃⁻ and H₃O⁺.</li></ol><p class="answer"><strong>Result</strong> H₂CO₃ is classified as acid.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Separate it into 2 Na⁺ and CO₃²⁻. Carbonate can make the solution basic by hydrolysis.</li></ol><p class="answer"><strong>Result</strong> Na₂CO₃ is classified as salt.</p></div><div class="part"><h4>Part (g)</h4><ol><li>Each dissolved formula unit produces Ba²⁺ and two OH⁻ ions.</li></ol><p class="answer"><strong>Result</strong> Ba(OH)₂ is classified as base.</p></div><div class="part"><h4>Part (h)</h4><ol><li>This is a molecular oxide. It can produce an acidic solution through reaction with water.</li></ol><p class="answer"><strong>Result</strong> SO₂ is classified as none of these as written.</p></div></details>
+    </article>
+    <article class="exercise" id="q2" data-number="2">
+      <h3><a href="#q2" aria-label="Link to exercise 2">#2</a> Balancing neutralizations</h3>
+      <ul class="prompts"><li><b>(a) </b>Balance the complete neutralization of H₂SO₄ + NaOH.</li><li><b>(b) </b>Balance the complete neutralization of H₂SO₄ + Fe(OH)₃.</li><li><b>(c) </b>Balance the complete neutralization of H₃PO₄ + KOH.</li><li><b>(d) </b>Balance the complete neutralization of HCl + Sn(OH)₄.</li><li><b>(e) </b>Balance the complete neutralization of H₂S + Ca(OH)₂.</li><li><b>(f) </b>Balance the complete neutralization of H₄P₂O₇ + NaOH.</li></ul>
+      
+      <details><summary>Show worked solution for #2</summary><div class="part"><h4>Part (a)</h4><ol><li>Count neutralizable groups: 2 H⁺ per H₂SO₄, 1 OH⁻ per NaOH. Match the counts with 1 H₂SO₄ and 2 NaOH.</li><li>Assemble the salt and water: Na⁺ and SO₄²⁻ form Na₂SO₄; two pairs of H⁺ and OH⁻ make two waters.</li></ol><p class="answer"><strong>Result</strong> H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O</p></div><div class="part"><h4>Part (b)</h4><ol><li>Count neutralizable groups: 2 H⁺ per acid, 3 OH⁻ per base. Match the counts with 3 acids and 2 bases supply six of each.</li><li>Assemble the salt and water: 2 Fe³⁺ balance 3 SO₄²⁻ in Fe₂(SO₄)₃.</li></ol><p class="answer"><strong>Result</strong> 3 H₂SO₄ + 2 Fe(OH)₃ → Fe₂(SO₄)₃ + 6 H₂O</p></div><div class="part"><h4>Part (c)</h4><ol><li>Count neutralizable groups: 3 H⁺ per acid, 1 OH⁻ per base. Match the counts with 1 acid and 3 bases.</li><li>Assemble the salt and water: 3 K⁺ balance PO₄³⁻.</li></ol><p class="answer"><strong>Result</strong> H₃PO₄ + 3 KOH → K₃PO₄ + 3 H₂O</p></div><div class="part"><h4>Part (d)</h4><ol><li>Count neutralizable groups: 1 H⁺ per acid, 4 OH⁻ per base. Match the counts with 4 acids and 1 base.</li><li>Assemble the salt and water: 4 Cl⁻ balance Sn⁴⁺.</li></ol><p class="answer"><strong>Result</strong> 4 HCl + Sn(OH)₄ → SnCl₄ + 4 H₂O</p></div><div class="part"><h4>Part (e)</h4><ol><li>Count neutralizable groups: 2 H⁺ per acid, 2 OH⁻ per base. Match the counts with 1 acid and 1 base.</li><li>Assemble the salt and water: Ca²⁺ and S²⁻ give a 1:1 salt.</li></ol><p class="answer"><strong>Result</strong> H₂S + Ca(OH)₂ → CaS + 2 H₂O</p></div><div class="part"><h4>Part (f)</h4><ol><li>Count neutralizable groups: 4 H⁺ per acid, 1 OH⁻ per base. Match the counts with 1 acid and 4 bases.</li><li>Assemble the salt and water: 4 Na⁺ balance P₂O₇⁴⁻.</li></ol><p class="answer"><strong>Result</strong> H₄P₂O₇ + 4 NaOH → Na₄P₂O₇ + 4 H₂O</p></div></details>
+    </article>
+    <article class="exercise" id="q3" data-number="3">
+      <h3><a href="#q3" aria-label="Link to exercise 3">#3</a> Properties of acids and bases</h3>
+      <ul class="prompts"><li><b>(a) </b>Which class can conduct electricity in water?</li><li><b>(b) </b>Which class releases O₂ in its typical reaction with metals?</li><li><b>(c) </b>Which class is associated with a slippery feel?</li><li><b>(d) </b>Which class turns blue litmus red?</li><li><b>(e) </b>Which class is historically described as sour?</li><li><b>(f) </b>Is reacting with salts a general distinguishing property of either class?</li></ul>
+      
+      <details><summary>Show worked solution for #3</summary><div class="part"><h4>Part (a)</h4><ol><li>Dissolved ions move through the solution and carry charge. Acids and bases both produce ions in water.</li></ol><p class="answer"><strong>Result</strong> Both.</p></div><div class="part"><h4>Part (b)</h4><ol><li>An acid reacting with a suitable active metal supplies H⁺. Reduction of H⁺ makes H₂ gas.</li></ol><p class="answer"><strong>Result</strong> Neither class has the stated O₂ property.</p></div><div class="part"><h4>Part (c)</h4><ol><li>The book describes how bases react with skin oils. Use indicators for identification in the lab.</li></ol><p class="answer"><strong>Result</strong> Bases.</p></div><div class="part"><h4>Part (d)</h4><ol><li>The acidic form of litmus is red. A change from blue shows an acidic solution.</li></ol><p class="answer"><strong>Result</strong> Acids.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Sourness is associated with acids such as acetic acid in vinegar. Use indicators for unknown solutions.</li></ol><p class="answer"><strong>Result</strong> Acids.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Some individual acid–salt or base–salt combinations react. The result depends on the ions and possible products.</li></ol><p class="answer"><strong>Result</strong> Neither as a general class property.</p></div></details>
+    </article>
+    <article class="exercise" id="q4" data-number="4">
+      <h3><a href="#q4" aria-label="Link to exercise 4">#4</a> Testing an unknown solution</h3>
+      <ul class="prompts"><li>How could you decide whether an unknown aqueous sample is acidic or basic?</li></ul>
+      
+      <details><summary>Show worked solution for #4</summary><div class="part"><ol><li>Test a small portion with red and blue litmus or a pH meter. Red litmus turning blue indicates base. Blue litmus turning red indicates acid.</li><li>At 25 °C a meter reading below 7 indicates acid, and a reading above 7 indicates base. A result around 7 calls for checking the sample and the meter.</li></ol><p class="answer"><strong>Result</strong> Use the indicator change or the measured pH to identify the sample.</p></div></details>
+    </article>
+    <article class="exercise" id="q5" data-number="5">
+      <h3><a href="#q5" aria-label="Link to exercise 5">#5</a> Storing NaOH and KOH</h3>
+      <ul class="prompts"><li>Why keep solid sodium hydroxide and potassium hydroxide containers tightly capped?</li></ul>
+      
+      <details><summary>Show worked solution for #5</summary><div class="part"><ol><li>Both solids take up water from moist air, changing the mass fraction of hydroxide in the sample.</li><li>They also react with atmospheric CO₂. For example, 2 NaOH + CO₂ → Na₂CO₃ + H₂O.</li></ol><p class="answer"><strong>Result</strong> A tightly closed container reduces moisture uptake and carbonate formation.</p></div></details>
+    </article>
+    <article class="exercise" id="q6" data-number="6">
+      <h3><a href="#q6" aria-label="Link to exercise 6">#6</a> Manufacturing uses</h3>
+      <ul class="prompts"><li><b>(a) </b>Identify acids or bases from the textbook list used in making fertilizers.</li><li><b>(b) </b>Identify substances in the list used in making plastics.</li></ul>
+      
+      <details><summary>Show worked solution for #6</summary><div class="part"><h4>Part (a)</h4><ol><li>Sulfuric acid is used to process phosphate materials. Nitric acid provides nitrates. Ammonia supplies nitrogen for ammonium salts.</li></ol><p class="answer"><strong>Result</strong> H₂SO₄, HNO₃ and NH₃.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Use the process applications in the common-acids-and-bases section. It lists sulfuric acid, acetic acid and sodium hydroxide in this group.</li></ol><p class="answer"><strong>Result</strong> H₂SO₄, CH₃COOH and NaOH.</p></div></details>
+    </article>
+    <article class="exercise" id="q7" data-number="7">
+      <h3><a href="#q7" aria-label="Link to exercise 7">#7</a> Matching chemicals to their uses</h3>
+      <ul class="prompts"><li><b>(a) </b>Which substance is used in car batteries?</li><li><b>(b) </b>Which substance is used for pickling?</li><li><b>(c) </b>Which substance is used as a refrigerant?</li><li><b>(d) </b>Which base is used in alkaline batteries?</li><li><b>(e) </b>Which acid is used to clean fireplace brick?</li></ul>
+      
+      <details><summary>Show worked solution for #7</summary><div class="part"><h4>Part (a)</h4><ol><li>A lead-acid battery needs an acidic conducting electrolyte. Sulfuric acid supplies ions for that role.</li></ol><p class="answer"><strong>Result</strong> H₂SO₄.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Vinegar lowers the pH during food preservation. Its characteristic acid is acetic acid.</li></ol><p class="answer"><strong>Result</strong> CH₃COOH.</p></div><div class="part"><h4>Part (c)</h4><ol><li>The common-bases list includes ammonia as an industrial refrigerant. It absorbs heat as it evaporates.</li></ol><p class="answer"><strong>Result</strong> NH₃.</p></div><div class="part"><h4>Part (d)</h4><ol><li>These batteries require an alkaline electrolyte. Potassium hydroxide provides mobile ions.</li></ol><p class="answer"><strong>Result</strong> KOH.</p></div><div class="part"><h4>Part (e)</h4><ol><li>The common name muriatic acid refers to hydrochloric acid. The book lists it for cleaning masonry deposits.</li></ol><p class="answer"><strong>Result</strong> HCl.</p></div></details>
+    </article>
+    <article class="exercise" id="q8" data-number="8">
+      <h3><a href="#q8" aria-label="Link to exercise 8">#8</a> Drying agents</h3>
+      <ul class="prompts"><li>Which acids or bases in the list can absorb or remove water?</li></ul>
+      
+      <details><summary>Show worked solution for #8</summary><div class="part"><ol><li>Look for a dehydrating agent or for solids that absorb moisture from air. Concentrated sulfuric acid binds water. Sodium and potassium hydroxides take up moisture strongly.</li></ol><p class="answer"><strong>Result</strong> The listed candidates are H₂SO₄, NaOH and KOH.</p></div></details>
+    </article>
+    <article class="exercise" id="q9" data-number="9">
+      <h3><a href="#q9" aria-label="Link to exercise 9">#9</a> Reactivity in the common-acid list</h3>
+      <ul class="prompts"><li>Which acid in the common-acid list is described as especially reactive toward metals?</li></ul>
+      
+      <details><summary>Show worked solution for #9</summary><div class="part"><ol><li>Use the specific property descriptions. Nitric acid is an oxidizing acid and attacks many metals, including copper. This describes chemical reactivity toward metals.</li></ol><p class="answer"><strong>Result</strong> The textbook choice is nitric acid, HNO₃.</p></div></details>
+    </article>
+    <article class="exercise" id="q10" data-number="10">
+      <h3><a href="#q10" aria-label="Link to exercise 10">#10</a> Forming hydronium</h3>
+      <ul class="prompts"><li><b>(a) </b>Show what happens when HNO₃ is added to water.</li><li><b>(b) </b>Show what happens when HClO₄ is added to water.</li></ul>
+      
+      <details><summary>Show worked solution for #10</summary><div class="part"><h4>Part (a)</h4><ol><li>Water accepts one proton and becomes H₃O⁺. HNO₃ loses one proton and becomes NO₃⁻. Use a forward arrow for this strong acid.</li></ol><p class="answer"><strong>Result</strong> HNO₃ + H₂O → H₃O⁺ + NO₃⁻.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Move one H⁺ from perchloric acid to water. The residual ion carries one negative charge.</li></ol><p class="answer"><strong>Result</strong> HClO₄ + H₂O → H₃O⁺ + ClO₄⁻.</p></div></details>
+    </article>
+    <article class="exercise" id="q11" data-number="11">
+      <h3><a href="#q11" aria-label="Link to exercise 11">#11</a> Recognizing proton donors and acceptors</h3>
+      <ul class="prompts"><li><b>(a) </b>Identify the reactant acid and base in HNO₃ + H₂O ⇌ NO₃⁻ + H₃O⁺.</li><li><b>(b) </b>Identify the reactant acid and base in HCO₃⁻ + SO₃²⁻ ⇌ CO₃²⁻ + HSO₃⁻.</li><li><b>(c) </b>Identify the reactant acid and base in H₂PO₄⁻ + HS⁻ ⇌ HPO₄²⁻ + H₂S.</li><li><b>(d) </b>Identify the reactant acid and base in H₃PO₄ + CH₃COO⁻ ⇌ H₂PO₄⁻ + CH₃COOH.</li><li><b>(e) </b>Identify the reactant acid and base in HF + CO₃²⁻ ⇌ F⁻ + HCO₃⁻.</li></ul>
+      
+      <details><summary>Show worked solution for #11</summary><div class="part"><h4>Part (a)</h4><ol><li>Track one proton. HNO₃ loses H⁺ to become NO₃⁻, one charge unit more negative. H₂O gains H⁺ to become H₃O⁺, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactant acid = HNO₃. Reactant base = H₂O.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Track one proton. HCO₃⁻ loses H⁺ to become CO₃²⁻, one charge unit more negative. SO₃²⁻ gains H⁺ to become HSO₃⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactant acid = HCO₃⁻. Reactant base = SO₃²⁻.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Track one proton. H₂PO₄⁻ loses H⁺ to become HPO₄²⁻, one charge unit more negative. HS⁻ gains H⁺ to become H₂S, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactant acid = H₂PO₄⁻. Reactant base = HS⁻.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Track one proton. H₃PO₄ loses H⁺ to become H₂PO₄⁻, one charge unit more negative. CH₃COO⁻ gains H⁺ to become CH₃COOH, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactant acid = H₃PO₄. Reactant base = CH₃COO⁻.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Track one proton. HF loses H⁺ to become F⁻, one charge unit more negative. CO₃²⁻ gains H⁺ to become HCO₃⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactant acid = HF. Reactant base = CO₃²⁻.</p></div></details>
+    </article>
+    <article class="exercise" id="q12" data-number="12">
+      <h3><a href="#q12" aria-label="Link to exercise 12">#12</a> How many protons can each acid donate?</h3>
+      <ul class="prompts"><li>Sort HF, HCN, H₂S, H₂CO₃, H₃PO₄ and H₄P₂O₇ by which are mono-, di-, tri- and polyprotic.</li></ul>
+      
+      <details><summary>Show worked solution for #12</summary><div class="part"><ol><li>Count ionizable protons per molecule. In HCN only its single hydrogen can act as the acidic proton. The two sulfur or carbonic acid protons can be removed in steps. Phosphoric acid has three and pyrophosphoric acid has four.</li></ol><p class="answer"><strong>Result</strong> Monoprotic: HF and HCN. Diprotic: H₂S and H₂CO₃. Triprotic: H₃PO₄. Polyprotic includes all acids in the list that can donate at least two: H₂S, H₂CO₃, H₃PO₄ and H₄P₂O₇.</p></div></details>
+    </article>
+    <article class="exercise" id="q13" data-number="13">
+      <h3><a href="#q13" aria-label="Link to exercise 13">#13</a> Acid and base on both sides</h3>
+      <ul class="prompts"><li><b>(a) </b>Label every acid and base in HF + SO₃²⁻ ⇌ F⁻ + HSO₃⁻.</li><li><b>(b) </b>Label every acid and base in HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺.</li><li><b>(c) </b>Label every acid and base in H₂O + NO₂⁻ ⇌ OH⁻ + HNO₂.</li><li><b>(d) </b>Label every acid and base in H₂PO₄⁻ + S²⁻ ⇌ HPO₄²⁻ + HS⁻.</li><li><b>(e) </b>Label every acid and base in N₂H₅⁺ + SO₄²⁻ ⇌ N₂H₄ + HSO₄⁻.</li></ul>
+      
+      <details><summary>Show worked solution for #13</summary><div class="part"><h4>Part (a)</h4><ol><li>Track one proton. HF loses H⁺ to become F⁻, one charge unit more negative. SO₃²⁻ gains H⁺ to become HSO₃⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactants: HF is acid and SO₃²⁻ is base. Products: F⁻ is the conjugate base and HSO₃⁻ is the conjugate acid.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Track one proton. HCO₃⁻ loses H⁺ to become CO₃²⁻, one charge unit more negative. H₂O gains H⁺ to become H₃O⁺, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactants: HCO₃⁻ is acid and H₂O is base. Products: CO₃²⁻ is the conjugate base and H₃O⁺ is the conjugate acid.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Track one proton. H₂O loses H⁺ to become OH⁻, one charge unit more negative. NO₂⁻ gains H⁺ to become HNO₂, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactants: H₂O is acid and NO₂⁻ is base. Products: OH⁻ is the conjugate base and HNO₂ is the conjugate acid.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Track one proton. H₂PO₄⁻ loses H⁺ to become HPO₄²⁻, one charge unit more negative. S²⁻ gains H⁺ to become HS⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactants: H₂PO₄⁻ is acid and S²⁻ is base. Products: HPO₄²⁻ is the conjugate base and HS⁻ is the conjugate acid.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Track one proton. N₂H₅⁺ loses H⁺ to become N₂H₄, one charge unit more negative. SO₄²⁻ gains H⁺ to become HSO₄⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> Reactants: N₂H₅⁺ is acid and SO₄²⁻ is base. Products: N₂H₄ is the conjugate base and HSO₄⁻ is the conjugate acid.</p></div></details>
+    </article>
+    <article class="exercise" id="q14" data-number="14">
+      <h3><a href="#q14" aria-label="Link to exercise 14">#14</a> Amphiprotic species</h3>
+      <ul class="prompts"><li>Select the amphiprotic species from Se²⁻, HSe⁻, H₂Se, H₃PO₄, HPO₄²⁻ and HSO₃⁻ using the aqueous acid–base table.</li></ul>
+      
+      <details><summary>Show worked solution for #14</summary><div class="part"><ol><li>An amphiprotic species must be able to give away one H⁺ and accept one. Check that both neighbouring members of its aqueous acid–base family exist in the table.</li><li>HSe⁻ can become Se²⁻ or H₂Se. HPO₄²⁻ can become PO₄³⁻ or H₂PO₄⁻. HSO₃⁻ can become SO₃²⁻ or H₂SO₃.</li></ol><p class="answer"><strong>Result</strong> The three listed amphiprotic species are HSe⁻, HPO₄²⁻ and HSO₃⁻.</p></div></details>
+    </article>
+    <article class="exercise" id="q15" data-number="15">
+      <h3><a href="#q15" aria-label="Link to exercise 15">#15</a> Which family member is the conjugate acid?</h3>
+      <ul class="prompts"><li><b>(a) </b>Identify the roles of CH₃COO⁻ and CH₃COOH.</li><li><b>(b) </b>Identify the roles of HSO₄⁻ and SO₄²⁻.</li><li><b>(c) </b>Identify the roles of PH₄⁺ and PH₃.</li></ul>
+      
+      <details><summary>Show worked solution for #15</summary><div class="part"><h4>Part (a)</h4><ol><li>Starting from CH₃COO⁻, adding H⁺ forms CH₃COOH. The protonated member is the acid.</li></ol><p class="answer"><strong>Result</strong> Acid CH₃COOH, base CH₃COO⁻.</p></div><div class="part"><h4>Part (b)</h4><ol><li>HSO₄⁻ has one extra H⁺ and carries one less negative charge.</li></ol><p class="answer"><strong>Result</strong> Acid HSO₄⁻, base SO₄²⁻.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Remove one H⁺ from PH₄⁺ and its charge falls from +1 to 0.</li></ol><p class="answer"><strong>Result</strong> Acid PH₄⁺, base PH₃.</p></div></details>
+    </article>
+    <article class="exercise" id="q16" data-number="16">
+      <h3><a href="#q16" aria-label="Link to exercise 16">#16</a> Adding and removing a proton</h3>
+      <ul class="prompts"><li><b>(a) </b>Find the conjugate base of HSO₄⁻.</li><li><b>(b) </b>Find the conjugate acid of HSO₄⁻.</li><li><b>(c) </b>Find the conjugate base of OH⁻.</li><li><b>(d) </b>Find the conjugate acid of OH⁻.</li></ul>
+      
+      <details><summary>Show worked solution for #16</summary><div class="part"><h4>Part (a)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is SO₄²⁻.</p></div><div class="part"><h4>Part (b)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is H₂SO₄.</p></div><div class="part"><h4>Part (c)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is O²⁻.</p></div><div class="part"><h4>Part (d)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is H₂O.</p></div></details>
+    </article>
+    <article class="exercise" id="q17" data-number="17">
+      <h3><a href="#q17" aria-label="Link to exercise 17">#17</a> Conjugate acids</h3>
+      <ul class="prompts"><li><b>(a) </b>Find the conjugate acid of F⁻.</li><li><b>(b) </b>Find the conjugate acid of HTe⁻.</li><li><b>(c) </b>Find the conjugate acid of Te²⁻.</li><li><b>(d) </b>Find the conjugate acid of CH₃NH₂.</li><li><b>(e) </b>Find the conjugate acid of HC₂O₄⁻.</li><li><b>(f) </b>Find the conjugate acid of H₂PO₃⁻.</li><li><b>(g) </b>Find the conjugate acid of H⁻.</li><li><b>(h) </b>Find the conjugate acid of N₂H₄.</li></ul>
+      
+      <details><summary>Show worked solution for #17</summary><div class="part"><h4>Part (a)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is HF.</p></div><div class="part"><h4>Part (b)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is H₂Te.</p></div><div class="part"><h4>Part (c)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is HTe⁻.</p></div><div class="part"><h4>Part (d)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is CH₃NH₃⁺.</p></div><div class="part"><h4>Part (e)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is H₂C₂O₄.</p></div><div class="part"><h4>Part (f)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is H₃PO₃.</p></div><div class="part"><h4>Part (g)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is H₂.</p></div><div class="part"><h4>Part (h)</h4><ol><li>To form a conjugate acid, add exactly one H⁺. The charge increases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate acid is N₂H₅⁺.</p></div></details>
+    </article>
+    <article class="exercise" id="q18" data-number="18">
+      <h3><a href="#q18" aria-label="Link to exercise 18">#18</a> Conjugate bases</h3>
+      <ul class="prompts"><li><b>(a) </b>Find the conjugate base of H₂CO₃.</li><li><b>(b) </b>Find the conjugate base of C₅H₅NH⁺.</li><li><b>(c) </b>Find the conjugate base of HPO₄²⁻.</li><li><b>(d) </b>Find the conjugate base of H₂O₂.</li><li><b>(e) </b>Find the conjugate base of HN₃.</li><li><b>(f) </b>Find the conjugate base of HNO₂.</li><li><b>(g) </b>Find the conjugate base of HS⁻.</li><li><b>(h) </b>Find the conjugate base of C₆H₅COOH.</li></ul>
+      
+      <details><summary>Show worked solution for #18</summary><div class="part"><h4>Part (a)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is HCO₃⁻.</p></div><div class="part"><h4>Part (b)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is C₅H₅N.</p></div><div class="part"><h4>Part (c)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is PO₄³⁻.</p></div><div class="part"><h4>Part (d)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is HO₂⁻.</p></div><div class="part"><h4>Part (e)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is N₃⁻.</p></div><div class="part"><h4>Part (f)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is NO₂⁻.</p></div><div class="part"><h4>Part (g)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is S²⁻.</p></div><div class="part"><h4>Part (h)</h4><ol><li>To form a conjugate base, remove exactly one H⁺. The charge decreases by one unit.</li></ol><p class="answer"><strong>Result</strong> The conjugate base is C₆H₅COO⁻.</p></div></details>
+    </article>
+    <article class="exercise" id="q19" data-number="19">
+      <h3><a href="#q19" aria-label="Link to exercise 19">#19</a> Writing complete proton transfers</h3>
+      <ul class="prompts"><li><b>(a) </b>Write the proton-transfer equilibrium for HCN mixed with F⁻.</li><li><b>(b) </b>Write the proton-transfer equilibrium for HCOOH mixed with S²⁻.</li><li><b>(c) </b>Write the proton-transfer equilibrium for HPO₄²⁻ mixed with SO₄²⁻.</li><li><b>(d) </b>Write the proton-transfer equilibrium for HIO₃ mixed with C₂O₄²⁻.</li><li><b>(e) </b>Write the proton-transfer equilibrium for HSO₃⁻ mixed with NO₂⁻.</li><li><b>(f) </b>Write the proton-transfer equilibrium for HPO₄²⁻ mixed with CH₃COO⁻.</li></ul>
+      
+      <details><summary>Show worked solution for #19</summary><div class="part"><h4>Part (a)</h4><ol><li>Track one proton. HCN loses H⁺ to become CN⁻, one charge unit more negative. F⁻ gains H⁺ to become HF, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HCN + F⁻ ⇌ CN⁻ + HF.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Track one proton. HCOOH loses H⁺ to become HCOO⁻, one charge unit more negative. S²⁻ gains H⁺ to become HS⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HCOOH + S²⁻ ⇌ HCOO⁻ + HS⁻.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Track one proton. HPO₄²⁻ loses H⁺ to become PO₄³⁻, one charge unit more negative. SO₄²⁻ gains H⁺ to become HSO₄⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HPO₄²⁻ + SO₄²⁻ ⇌ PO₄³⁻ + HSO₄⁻.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Track one proton. HIO₃ loses H⁺ to become IO₃⁻, one charge unit more negative. C₂O₄²⁻ gains H⁺ to become HC₂O₄⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HIO₃ + C₂O₄²⁻ ⇌ IO₃⁻ + HC₂O₄⁻.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Track one proton. HSO₃⁻ loses H⁺ to become SO₃²⁻, one charge unit more negative. NO₂⁻ gains H⁺ to become HNO₂, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HSO₃⁻ + NO₂⁻ ⇌ SO₃²⁻ + HNO₂.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Track one proton. HPO₄²⁻ loses H⁺ to become PO₄³⁻, one charge unit more negative. CH₃COO⁻ gains H⁺ to become CH₃COOH, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HPO₄²⁻ + CH₃COO⁻ ⇌ PO₄³⁻ + CH₃COOH.</p></div></details>
+    </article>
+  </section>
+  <section class="exercise-group" id="strength" aria-labelledby="strength-title">
+    <h2 id="strength-title">Strength, water and equilibrium constants</h2>
+    <p class="pages">Hebden pp. 125–130</p>
+    <article class="exercise" id="q21" data-number="21">
+      <h3><a href="#q21" aria-label="Link to exercise 21">#21</a> Comparing acid strength</h3>
+      <ul class="prompts"><li><b>(a) </b>Which is the stronger acid, HIO₃ or CH₃COOH?</li><li><b>(b) </b>Which is the stronger acid, H₂O₂ or HSO₃⁻?</li><li><b>(c) </b>Which is the stronger acid, H₂PO₄⁻ or HCN?</li></ul>
+      
+      <details><summary>Show worked solution for #21</summary><div class="part"><h4>Part (a)</h4><ol><li>Compare Kₐ on the acid side: 4.7 × 10<sup>-1</sup> exceeds 1.8 × 10<sup>-5</sup>.</li></ol><p class="answer"><strong>Result</strong> HIO₃ is the stronger acid.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Compare the acid reactions of both species. The Kₐ of HSO₃⁻ (1.0 × 10<sup>-7</sup>) exceeds 2.4 × 10<sup>-12</sup>.</li></ol><p class="answer"><strong>Result</strong> HSO₃⁻ is the stronger acid.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Use the row where each formula is the proton donor. Kₐ values are 6.2 × 10<sup>-8</sup> and 4.9 × 10<sup>-10</sup>, respectively.</li></ol><p class="answer"><strong>Result</strong> H₂PO₄⁻ is the stronger acid.</p></div></details>
+    </article>
+    <article class="exercise" id="q22" data-number="22">
+      <h3><a href="#q22" aria-label="Link to exercise 22">#22</a> Comparing base strength</h3>
+      <ul class="prompts"><li><b>(a) </b>Which is the stronger base, HCO₃⁻ or PO₄³⁻?</li><li><b>(b) </b>Which is the stronger base, HPO₄²⁻ or HS⁻?</li><li><b>(c) </b>Which is the stronger base, OH⁻ or NH₃?</li><li><b>(d) </b>Which is the stronger base, HCOO⁻ or HSO₃⁻?</li></ul>
+      
+      <details><summary>Show worked solution for #22</summary><div class="part"><h4>Part (a)</h4><ol><li>Add H⁺ to each. The conjugate acids are H₂CO₃ and HPO₄²⁻. HPO₄²⁻ has the smaller Kₐ, so its conjugate base has the larger Kᵦ.</li></ol><p class="answer"><strong>Result</strong> PO₄³⁻ is the stronger base.</p></div><div class="part"><h4>Part (b)</h4><ol><li>The conjugate acids are H₂PO₄⁻ and H₂S. Their Kₐ values are 6.2 × 10<sup>-8</sup> and 9.1 × 10<sup>-8</sup>. The first acid is weaker, so its base is stronger.</li></ol><p class="answer"><strong>Result</strong> HPO₄²⁻ is the stronger base.</p></div><div class="part"><h4>Part (c)</h4><ol><li>In water OH⁻ is the strongest base that persists. NH₃ accepts a proton from water only partially.</li></ol><p class="answer"><strong>Result</strong> OH⁻ is the stronger base.</p></div><div class="part"><h4>Part (d)</h4><ol><li>The conjugate acids are HCOOH and H₂SO₃. Formic acid has the smaller Kₐ, so HCOO⁻ has the larger Kᵦ.</li></ol><p class="answer"><strong>Result</strong> HCOO⁻ is the stronger base.</p></div></details>
+    </article>
+    <article class="exercise" id="q23" data-number="23">
+      <h3><a href="#q23" aria-label="Link to exercise 23">#23</a> Reversing the strength ranking</h3>
+      <ul class="prompts"><li><b>(a) </b>H₂Te is a stronger acid than H₂S. Find both conjugate bases.</li><li><b>(b) </b>Which of these two conjugate bases is stronger?</li></ul>
+      
+      <details><summary>Show worked solution for #23</summary><div class="part"><h4>Part (a)</h4><ol><li>Remove H⁺ once from each neutral molecule. Each resulting ion has a −1 charge.</li></ol><p class="answer"><strong>Result</strong> H₂Te gives HTe⁻. H₂S gives HS⁻.</p></div><div class="part"><h4>Part (b)</h4><ol><li>For a conjugate pair, Kᵦ = K𝑤/Kₐ. The base of the smaller-Kₐ acid will have the larger Kᵦ.</li></ol><p class="answer"><strong>Result</strong> HS⁻ is stronger because its conjugate acid H₂S is weaker.</p></div></details>
+    </article>
+    <article class="exercise" id="q24" data-number="24">
+      <h3><a href="#q24" aria-label="Link to exercise 24">#24</a> Writing ionization equations</h3>
+      <ul class="prompts"><li><b>(a) </b>Write the aqueous reaction when F⁻ acts as a base.</li><li><b>(b) </b>Write the aqueous reaction when HNO₂ acts as an acid.</li><li><b>(c) </b>Write the aqueous reaction when Fe(H₂O)₆³⁺ acts as an acid.</li><li><b>(d) </b>Write the aqueous reaction when HCO₃⁻ acts as a base.</li><li><b>(e) </b>Write the aqueous reaction when HCO₃⁻ acts as an acid.</li><li><b>(f) </b>Write the aqueous reaction when Al(H₂O)₅(OH)²⁺ acts as a base.</li></ul>
+      
+      <details><summary>Show worked solution for #24</summary><div class="part"><h4>Part (a)</h4><ol><li>F⁻ takes H⁺ from water. That makes HF from the original species and OH⁻ from water.</li></ol><p class="answer"><strong>Result</strong> F⁻ + H₂O ⇌ HF + OH⁻.</p></div><div class="part"><h4>Part (b)</h4><ol><li>HNO₂ donates H⁺ to water. That makes NO₂⁻ from the original species and H₃O⁺ from water.</li></ol><p class="answer"><strong>Result</strong> HNO₂ + H₂O ⇌ NO₂⁻ + H₃O⁺.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Fe(H₂O)₆³⁺ donates H⁺ to water. That makes Fe(H₂O)₅(OH)²⁺ from the original species and H₃O⁺ from water.</li></ol><p class="answer"><strong>Result</strong> Fe(H₂O)₆³⁺ + H₂O ⇌ Fe(H₂O)₅(OH)²⁺ + H₃O⁺.</p></div><div class="part"><h4>Part (d)</h4><ol><li>HCO₃⁻ takes H⁺ from water. That makes H₂CO₃ from the original species and OH⁻ from water.</li></ol><p class="answer"><strong>Result</strong> HCO₃⁻ + H₂O ⇌ H₂CO₃ + OH⁻.</p></div><div class="part"><h4>Part (e)</h4><ol><li>HCO₃⁻ donates H⁺ to water. That makes CO₃²⁻ from the original species and H₃O⁺ from water.</li></ol><p class="answer"><strong>Result</strong> HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Al(H₂O)₅(OH)²⁺ takes H⁺ from water. That makes Al(H₂O)₆³⁺ from the original species and OH⁻ from water.</li></ol><p class="answer"><strong>Result</strong> Al(H₂O)₅(OH)²⁺ + H₂O ⇌ Al(H₂O)₆³⁺ + OH⁻.</p></div></details>
+    </article>
+    <article class="exercise" id="q25" data-number="25">
+      <h3><a href="#q25" aria-label="Link to exercise 25">#25</a> Interpreting the strength table</h3>
+      <ul class="prompts"><li><b>(a) </b>Explain the mistake in using the table to claim I⁻ is a base in water.</li><li><b>(b) </b>Does seeing OH⁻ on both sides of the table make it amphiprotic in water?</li><li><b>(c) </b>Compare 1 M aqueous HClO₄ and 1 M aqueous HBr. Is one a stronger acid solution?</li></ul>
+      
+      <details><summary>Show worked solution for #25</summary><div class="part"><h4>Part (a)</h4><ol><li>Find the conjugate acid of I⁻. HI is a strong acid and transfers its proton to water essentially completely. The reverse proton capture is negligible.</li></ol><p class="answer"><strong>Result</strong> I⁻ acts as a spectator in this aqueous model.</p></div><div class="part"><h4>Part (b)</h4><ol><li>OH⁻ readily accepts H⁺ to become water. Its formal deprotonation would produce O²⁻, which immediately takes a proton from water.</li></ol><p class="answer"><strong>Result</strong> OH⁻ acts as a base in aqueous solution.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Each acid transfers essentially one proton per formula unit to water. Both make about 1 M H₃O⁺.</li></ol><p class="answer"><strong>Result</strong> Water levels both strong acids to the same effective aqueous strength.</p></div></details>
+    </article>
+    <article class="exercise" id="q26" data-number="26">
+      <h3><a href="#q26" aria-label="Link to exercise 26">#26</a> Applying the levelling effect</h3>
+      <ul class="prompts"><li>Why do 0.10 M aqueous HI and 0.10 M aqueous HCl give equal [H₃O⁺] even though HI is above HCl in the table?</li></ul>
+      
+      <details><summary>Show worked solution for #26</summary><div class="part"><ol><li>Both are monoprotic strong acids. Write HX + H₂O → H₃O⁺ + X⁻. Each mole of either acid generates one mole of hydronium.</li></ol><p class="answer"><strong>Result</strong> For each, [H₃O⁺] ≈ 1 × 0.10 M = 0.10 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q27" data-number="27">
+      <h3><a href="#q27" aria-label="Link to exercise 27">#27</a> Conductivity and concentration</h3>
+      <ul class="prompts"><li>How could a weak-acid solution conduct as well as a strong-acid solution?</li></ul>
+      
+      <details><summary>Show worked solution for #27</summary><div class="part"><ol><li>Conductivity depends on the concentrations and mobilities of ions. Acid strength describes how much the acid ionizes at a given concentration.</li><li>Compare concentrated weak acid with dilute strong acid. The weak acid ionizes less per mole but starts with more moles per litre.</li></ol><p class="answer"><strong>Result</strong> The two can reach similar ionic conductivities at suitable concentrations.</p></div></details>
+    </article>
+    <article class="exercise" id="q29" data-number="29">
+      <h3><a href="#q29" aria-label="Link to exercise 29">#29</a> Heating pure water</h3>
+      <ul class="prompts"><li><b>(a) </b>What happens to [H₃O⁺] as pure water is heated?</li><li><b>(b) </b>Is the hot pure water acidic, basic or neutral?</li><li><b>(c) </b>How does K𝑤 change as the water is heated?</li></ul>
+      
+      <details><summary>Show worked solution for #29</summary><div class="part"><h4>Part (a)</h4><ol><li>The forward reaction 2 H₂O + heat ⇌ H₃O⁺ + OH⁻ absorbs energy. Warming favours this direction.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] increases.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Every forward event forms one H₃O⁺ and one OH⁻. Even though both concentrations grow, they remain equal.</li></ol><p class="answer"><strong>Result</strong> It is neutral.</p></div><div class="part"><h4>Part (c)</h4><ol><li>K𝑤 is the equilibrium product [H₃O⁺][OH⁻]. Both factors rise at the higher temperature.</li></ol><p class="answer"><strong>Result</strong> K𝑤 increases.</p></div></details>
+    </article>
+    <article class="exercise" id="q30" data-number="30">
+      <h3><a href="#q30" aria-label="Link to exercise 30">#30</a> Hydronium and hydroxide in strong solutions</h3>
+      <ul class="prompts"><li><b>(a) </b>Determine [H₃O⁺] and [OH⁻] for 10.0 M HCl.</li><li><b>(b) </b>Determine [H₃O⁺] and [OH⁻] for 4.0 M NaOH.</li><li><b>(c) </b>Determine [H₃O⁺] and [OH⁻] for 2.5 × 10<sup>-4</sup> M HNO₃.</li><li><b>(d) </b>Determine [H₃O⁺] and [OH⁻] for 0.00600 M Ca(OH)₂.</li></ul>
+      
+      <details><summary>Show worked solution for #30</summary><div class="part"><h4>Part (a)</h4><ol><li>Treat HCl as fully ionized. Each formula unit supplies 1 hydronium ion, so [H₃O⁺] ≈ 1 × 10.0 M = 10.0 M.</li><li>At 25 °C, [OH⁻] = K𝑤/[H₃O⁺] = (1.00 × 10<sup>-14</sup>)/(10.0).</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] ≈ 10.0 M and [OH⁻] ≈ 1.00 × 10<sup>-15</sup> M.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Treat NaOH as fully ionized. Each formula unit supplies 1 hydroxide ion, so [OH⁻] ≈ 1 × 4.0 M = 4.0 M.</li><li>At 25 °C, [H₃O⁺] = K𝑤/[OH⁻] = (1.00 × 10<sup>-14</sup>)/(4.0).</li></ol><p class="answer"><strong>Result</strong> [OH⁻] ≈ 4.0 M and [H₃O⁺] ≈ 2.5 × 10<sup>-15</sup> M.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Treat HNO₃ as fully ionized. Each formula unit supplies 1 hydronium ion, so [H₃O⁺] ≈ 1 × 2.5 × 10<sup>-4</sup> M = 2.5 × 10<sup>-4</sup> M.</li><li>At 25 °C, [OH⁻] = K𝑤/[H₃O⁺] = (1.00 × 10<sup>-14</sup>)/(2.5 × 10<sup>-4</sup>).</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] ≈ 2.5 × 10<sup>-4</sup> M and [OH⁻] ≈ 4.0 × 10<sup>-11</sup> M.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Treat Ca(OH)₂ as fully ionized. Each formula unit supplies 2 hydroxide ions, so [OH⁻] ≈ 2 × 0.00600 M = 0.0120 M.</li><li>At 25 °C, [H₃O⁺] = K𝑤/[OH⁻] = (1.00 × 10<sup>-14</sup>)/(0.0120).</li></ol><p class="answer"><strong>Result</strong> [OH⁻] ≈ 0.0120 M and [H₃O⁺] ≈ 8.33 × 10<sup>-13</sup> M.</p></div></details>
+    </article>
+    <article class="exercise" id="q31" data-number="31">
+      <h3><a href="#q31" aria-label="Link to exercise 31">#31</a> Writing acid equilibrium expressions</h3>
+      <ul class="prompts"><li><b>(a) </b>Write the aqueous reaction when HCN acts as an acid. Write its Kₐ expression.</li><li><b>(b) </b>Write the aqueous reaction when HPO₄²⁻ acts as an acid. Write its Kₐ expression.</li><li><b>(c) </b>Write the aqueous reaction when HNO₂ acts as an acid. Write its Kₐ expression.</li></ul>
+      
+      <details><summary>Show worked solution for #31</summary><div class="part"><h4>Part (a)</h4><ol><li>HCN donates H⁺ to water. That makes CN⁻ from the original species and H₃O⁺ from water.</li><li>The reaction is HCN + H₂O ⇌ CN⁻ + H₃O⁺. Use the concentrations of the two products divided by the solute concentration. Liquid water is omitted.</li></ol><p class="answer"><strong>Result</strong> Kₐ = [CN⁻][H₃O⁺]/[HCN]</p></div><div class="part"><h4>Part (b)</h4><ol><li>HPO₄²⁻ donates H⁺ to water. That makes PO₄³⁻ from the original species and H₃O⁺ from water.</li><li>The reaction is HPO₄²⁻ + H₂O ⇌ PO₄³⁻ + H₃O⁺. Use the concentrations of the two products divided by the solute concentration. Liquid water is omitted.</li></ol><p class="answer"><strong>Result</strong> Kₐ = [PO₄³⁻][H₃O⁺]/[HPO₄²⁻]</p></div><div class="part"><h4>Part (c)</h4><ol><li>HNO₂ donates H⁺ to water. That makes NO₂⁻ from the original species and H₃O⁺ from water.</li><li>The reaction is HNO₂ + H₂O ⇌ NO₂⁻ + H₃O⁺. Use the concentrations of the two products divided by the solute concentration. Liquid water is omitted.</li></ol><p class="answer"><strong>Result</strong> Kₐ = [NO₂⁻][H₃O⁺]/[HNO₂]</p></div></details>
+    </article>
+    <article class="exercise" id="q32" data-number="32">
+      <h3><a href="#q32" aria-label="Link to exercise 32">#32</a> Writing base equilibrium expressions</h3>
+      <ul class="prompts"><li><b>(a) </b>Write the aqueous reaction when HS⁻ acts as a base. Write its Kᵦ expression.</li><li><b>(b) </b>Write the aqueous reaction when CH₃NH₂ acts as a base. Write its Kᵦ expression.</li><li><b>(c) </b>Write the aqueous reaction when F⁻ acts as a base. Write its Kᵦ expression.</li></ul>
+      
+      <details><summary>Show worked solution for #32</summary><div class="part"><h4>Part (a)</h4><ol><li>HS⁻ takes H⁺ from water. That makes H₂S from the original species and OH⁻ from water.</li><li>The reaction is HS⁻ + H₂O ⇌ H₂S + OH⁻. Use the concentrations of the two products divided by the solute concentration. Liquid water is omitted.</li></ol><p class="answer"><strong>Result</strong> Kᵦ = [H₂S][OH⁻]/[HS⁻]</p></div><div class="part"><h4>Part (b)</h4><ol><li>CH₃NH₂ takes H⁺ from water. That makes CH₃NH₃⁺ from the original species and OH⁻ from water.</li><li>The reaction is CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻. Use the concentrations of the two products divided by the solute concentration. Liquid water is omitted.</li></ol><p class="answer"><strong>Result</strong> Kᵦ = [CH₃NH₃⁺][OH⁻]/[CH₃NH₂]</p></div><div class="part"><h4>Part (c)</h4><ol><li>F⁻ takes H⁺ from water. That makes HF from the original species and OH⁻ from water.</li><li>The reaction is F⁻ + H₂O ⇌ HF + OH⁻. Use the concentrations of the two products divided by the solute concentration. Liquid water is omitted.</li></ol><p class="answer"><strong>Result</strong> Kᵦ = [HF][OH⁻]/[F⁻]</p></div></details>
+    </article>
+    <article class="exercise" id="q33" data-number="33">
+      <h3><a href="#q33" aria-label="Link to exercise 33">#33</a> Kₐ and hydronium concentration</h3>
+      <ul class="prompts"><li>Which 1 M acid produces more hydronium, the acid with Kₐ = 1 × 10<sup>-5</sup> or the one with Kₐ = 1 × 10<sup>-10</sup>?</li></ul>
+      
+      <details><summary>Show worked solution for #33</summary><div class="part"><ol><li>With initial concentration 1 M, the ICE equilibrium values are 1 − x, x and x, so Kₐ = x²/(1 − x). At the same concentration a bigger Kₐ forces a bigger x.</li><li>The rough values √(KₐC) are 3.16 × 10<sup>-3</sup> M and 1.0 × 10<sup>-5</sup> M.</li></ol><p class="answer"><strong>Result</strong> The acid with Kₐ = 1 × 10<sup>-5</sup> yields more H₃O⁺.</p></div></details>
+    </article>
+    <article class="exercise" id="q34" data-number="34">
+      <h3><a href="#q34" aria-label="Link to exercise 34">#34</a> Kᵦ and hydroxide concentration</h3>
+      <ul class="prompts"><li>Which 1 M base produces more hydroxide, the base with Kᵦ = 5 × 10<sup>-12</sup> or the one with Kᵦ = 7 × 10<sup>-6</sup>?</li></ul>
+      
+      <details><summary>Show worked solution for #34</summary><div class="part"><ol><li>Each base generates one OH⁻ as it protonates. With starting concentration 1 M, use Kᵦ = x²/(1 − x) with x = [OH⁻].</li><li>The estimates √(KᵦC) are 2.24 × 10<sup>-6</sup> M and 2.65 × 10<sup>-3</sup> M, respectively.</li></ol><p class="answer"><strong>Result</strong> The base with Kᵦ = 7 × 10<sup>-6</sup> gives more OH⁻.</p></div></details>
+    </article>
+    <article class="exercise" id="q35" data-number="35">
+      <h3><a href="#q35" aria-label="Link to exercise 35">#35</a> Obtaining Kᵦ from the conjugate acid</h3>
+      <ul class="prompts"><li><b>(a) </b>Calculate Kᵦ for SO₄²⁻.</li><li><b>(b) </b>Calculate Kᵦ for Al(H₂O)₅(OH)²⁺.</li><li><b>(c) </b>Calculate Kᵦ for HCO₃⁻.</li><li><b>(d) </b>Calculate Kᵦ for HPO₄²⁻.</li><li><b>(e) </b>Calculate Kᵦ for HSO₃⁻.</li><li><b>(f) </b>Calculate Kᵦ for HS⁻.</li></ul>
+      
+      <details><summary>Show worked solution for #35</summary><div class="part"><h4>Part (a)</h4><ol><li>The base SO₄²⁻ gains H⁺ to make HSO₄⁻. Find Kₐ for that acid, 0.012.</li><li>Kᵦ = K𝑤/Kₐ = (1.0 × 10<sup>-14</sup>)/(0.012).</li></ol><p class="answer"><strong>Result</strong> Kᵦ = 8.3 × 10<sup>-13</sup>.</p></div><div class="part"><h4>Part (b)</h4><ol><li>The base Al(H₂O)₅(OH)²⁺ gains H⁺ to make Al(H₂O)₆³⁺. Find Kₐ for that acid, 1.4 × 10<sup>-5</sup>.</li><li>Kᵦ = K𝑤/Kₐ = (1.0 × 10<sup>-14</sup>)/(1.4 × 10<sup>-5</sup>).</li></ol><p class="answer"><strong>Result</strong> Kᵦ = 7.1 × 10<sup>-10</sup>.</p></div><div class="part"><h4>Part (c)</h4><ol><li>The base HCO₃⁻ gains H⁺ to make H₂CO₃. Find Kₐ for that acid, 4.3 × 10<sup>-7</sup>.</li><li>Kᵦ = K𝑤/Kₐ = (1.0 × 10<sup>-14</sup>)/(4.3 × 10<sup>-7</sup>).</li></ol><p class="answer"><strong>Result</strong> Kᵦ = 2.3 × 10<sup>-8</sup>.</p></div><div class="part"><h4>Part (d)</h4><ol><li>The base HPO₄²⁻ gains H⁺ to make H₂PO₄⁻. Find Kₐ for that acid, 6.2 × 10<sup>-8</sup>.</li><li>Kᵦ = K𝑤/Kₐ = (1.0 × 10<sup>-14</sup>)/(6.2 × 10<sup>-8</sup>).</li></ol><p class="answer"><strong>Result</strong> Kᵦ = 1.6 × 10<sup>-7</sup>.</p></div><div class="part"><h4>Part (e)</h4><ol><li>The base HSO₃⁻ gains H⁺ to make H₂SO₃. Find Kₐ for that acid, 0.015.</li><li>Kᵦ = K𝑤/Kₐ = (1.0 × 10<sup>-14</sup>)/(0.015).</li></ol><p class="answer"><strong>Result</strong> Kᵦ = 6.7 × 10<sup>-13</sup>.</p></div><div class="part"><h4>Part (f)</h4><ol><li>The base HS⁻ gains H⁺ to make H₂S. Find Kₐ for that acid, 9.1 × 10<sup>-8</sup>.</li><li>Kᵦ = K𝑤/Kₐ = (1.0 × 10<sup>-14</sup>)/(9.1 × 10<sup>-8</sup>).</li></ol><p class="answer"><strong>Result</strong> Kᵦ = 1.1 × 10<sup>-7</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q36" data-number="36">
+      <h3><a href="#q36" aria-label="Link to exercise 36">#36</a> Calculating the acid constant for hydrazinium</h3>
+      <ul class="prompts"><li>Hydrazine, N₂H₄, has Kᵦ = 1.7 × 10<sup>-6</sup>. Calculate Kₐ for N₂H₅⁺.</li></ul>
+      
+      <details><summary>Show worked solution for #36</summary><div class="part"><ol><li>Adding H⁺ to N₂H₄ makes N₂H₅⁺, so these are a conjugate pair. Their constants multiply to K𝑤.</li></ol><p class="answer"><strong>Result</strong> Kₐ = (1.00 × 10<sup>-14</sup>)/(1.7 × 10<sup>-6</sup>) = 5.9 × 10<sup>-9</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q37" data-number="37">
+      <h3><a href="#q37" aria-label="Link to exercise 37">#37</a> What a small Kᵦ tells you</h3>
+      <ul class="prompts"><li>Classify the base behaviour of a species with Kᵦ = 2 × 10<sup>-10</sup>.</li></ul>
+      
+      <details><summary>Show worked solution for #37</summary><div class="part"><ol><li>Kᵦ measures B + H₂O ⇌ BH⁺ + OH⁻. A very small value favours the unprotonated base and means little OH⁻ forms.</li></ol><p class="answer"><strong>Result</strong> Its base behaviour is weak.</p></div></details>
+    </article>
+  </section>
+  <section class="exercise-group" id="transfer" aria-labelledby="transfer-title">
+    <h2 id="transfer-title">Proton transfer and equilibrium direction</h2>
+    <p class="pages">Hebden pp. 133</p>
+    <article class="exercise" id="q38" data-number="38">
+      <h3><a href="#q38" aria-label="Link to exercise 38">#38</a> Proton transfer and both conjugate pairs</h3>
+      <ul class="prompts"><li><b>(a) </b>Write the proton-transfer equilibrium for HNO₂ mixed with NH₃ and identify both conjugate pairs.</li><li><b>(b) </b>Write the proton-transfer equilibrium for HF mixed with CO₃²⁻ and identify both conjugate pairs.</li><li><b>(c) </b>Write the proton-transfer equilibrium for H₃PO₄ mixed with HS⁻ and identify both conjugate pairs.</li><li><b>(d) </b>Write the proton-transfer equilibrium for HCO₃⁻ mixed with S²⁻ and identify both conjugate pairs.</li><li><b>(e) </b>Write the proton-transfer equilibrium for HCOOH mixed with CN⁻ and identify both conjugate pairs.</li><li><b>(f) </b>Write the proton-transfer equilibrium for H₃BO₃ mixed with HO₂⁻ and identify both conjugate pairs.</li><li><b>(g) </b>Write the proton-transfer equilibrium for HSO₃⁻ mixed with OH⁻ and identify both conjugate pairs.</li><li><b>(h) </b>Write the proton-transfer equilibrium for H₂SO₃ mixed with H₂O and identify both conjugate pairs.</li></ul>
+      
+      <details><summary>Show worked solution for #38</summary><div class="part"><h4>Part (a)</h4><ol><li>Track one proton. HNO₂ loses H⁺ to become NO₂⁻, one charge unit more negative. NH₃ gains H⁺ to become NH₄⁺, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HNO₂ + NH₃ ⇌ NO₂⁻ + NH₄⁺. Pairs: HNO₂/NO₂⁻ and NH₄⁺/NH₃.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Track one proton. HF loses H⁺ to become F⁻, one charge unit more negative. CO₃²⁻ gains H⁺ to become HCO₃⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HF + CO₃²⁻ ⇌ F⁻ + HCO₃⁻. Pairs: HF/F⁻ and HCO₃⁻/CO₃²⁻.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Track one proton. H₃PO₄ loses H⁺ to become H₂PO₄⁻, one charge unit more negative. HS⁻ gains H⁺ to become H₂S, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> H₃PO₄ + HS⁻ ⇌ H₂PO₄⁻ + H₂S. Pairs: H₃PO₄/H₂PO₄⁻ and H₂S/HS⁻.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Track one proton. HCO₃⁻ loses H⁺ to become CO₃²⁻, one charge unit more negative. S²⁻ gains H⁺ to become HS⁻, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HCO₃⁻ + S²⁻ ⇌ CO₃²⁻ + HS⁻. Pairs: HCO₃⁻/CO₃²⁻ and HS⁻/S²⁻.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Track one proton. HCOOH loses H⁺ to become HCOO⁻, one charge unit more negative. CN⁻ gains H⁺ to become HCN, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HCOOH + CN⁻ ⇌ HCOO⁻ + HCN. Pairs: HCOOH/HCOO⁻ and HCN/CN⁻.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Track one proton. H₃BO₃ loses H⁺ to become H₂BO₃⁻, one charge unit more negative. HO₂⁻ gains H⁺ to become H₂O₂, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> H₃BO₃ + HO₂⁻ ⇌ H₂BO₃⁻ + H₂O₂. Pairs: H₃BO₃/H₂BO₃⁻ and H₂O₂/HO₂⁻.</p></div><div class="part"><h4>Part (g)</h4><ol><li>Track one proton. HSO₃⁻ loses H⁺ to become SO₃²⁻, one charge unit more negative. OH⁻ gains H⁺ to become H₂O, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> HSO₃⁻ + OH⁻ ⇌ SO₃²⁻ + H₂O. Pairs: HSO₃⁻/SO₃²⁻ and H₂O/OH⁻.</p></div><div class="part"><h4>Part (h)</h4><ol><li>Track one proton. H₂SO₃ loses H⁺ to become HSO₃⁻, one charge unit more negative. H₂O gains H⁺ to become H₃O⁺, one charge unit more positive.</li></ol><p class="answer"><strong>Result</strong> H₂SO₃ + H₂O ⇌ HSO₃⁻ + H₃O⁺. Pairs: H₂SO₃/HSO₃⁻ and H₃O⁺/H₂O.</p></div></details>
+    </article>
+    <article class="exercise" id="q39" data-number="39">
+      <h3><a href="#q39" aria-label="Link to exercise 39">#39</a> Which side of a given reaction is favoured?</h3>
+      <ul class="prompts"><li><b>(a) </b>Which side is favoured in H₂S + NH₃ ⇌ HS⁻ + NH₄⁺?</li><li><b>(b) </b>Which side is favoured in H₂PO₄⁻ + HS⁻ ⇌ HPO₄²⁻ + H₂S?</li><li><b>(c) </b>Which side is favoured in NH₄⁺ + OH⁻ ⇌ NH₃ + H₂O?</li><li><b>(d) </b>Which side is favoured in H₂O₂ + SO₃²⁻ ⇌ HO₂⁻ + HSO₃⁻?</li><li><b>(e) </b>Which side is favoured in CH₃COOH + PO₄³⁻ ⇌ CH₃COO⁻ + HPO₄²⁻?</li></ul>
+      
+      <details><summary>Show worked solution for #39</summary><div class="part"><h4>Part (a)</h4><ol><li>The acids are H₂S on the left and NH₄⁺ on the right.</li><li>Kₑq = Kₐ(H₂S)/Kₐ(NH₄⁺) = (9.1 × 10<sup>-8</sup>)/(5.6 × 10<sup>-10</sup>) ≈ 162.</li></ol><p class="answer"><strong>Result</strong> H₂S + NH₃ ⇌ HS⁻ + NH₄⁺. The products are favoured because Kₑq &gt; 1.</p></div><div class="part"><h4>Part (b)</h4><ol><li>The acids are H₂PO₄⁻ on the left and H₂S on the right.</li><li>Kₑq = Kₐ(H₂PO₄⁻)/Kₐ(H₂S) = (6.2 × 10<sup>-8</sup>)/(9.1 × 10<sup>-8</sup>) ≈ 0.68.</li></ol><p class="answer"><strong>Result</strong> H₂PO₄⁻ + HS⁻ ⇌ HPO₄²⁻ + H₂S. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (c)</h4><ol><li>The acids are NH₄⁺ on the left and H₂O on the right.</li><li>Kₑq = Kₐ(NH₄⁺)/Kₐ(H₂O) = (5.6 × 10<sup>-10</sup>)/(1.0 × 10<sup>-14</sup>) ≈ 5.6 × 10<sup>4</sup>.</li></ol><p class="answer"><strong>Result</strong> NH₄⁺ + OH⁻ ⇌ NH₃ + H₂O. The products are favoured because Kₑq &gt; 1.</p></div><div class="part"><h4>Part (d)</h4><ol><li>The acids are H₂O₂ on the left and HSO₃⁻ on the right.</li><li>Kₑq = Kₐ(H₂O₂)/Kₐ(HSO₃⁻) = (2.4 × 10<sup>-12</sup>)/(1.0 × 10<sup>-7</sup>) ≈ 2.4 × 10<sup>-5</sup>.</li></ol><p class="answer"><strong>Result</strong> H₂O₂ + SO₃²⁻ ⇌ HO₂⁻ + HSO₃⁻. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (e)</h4><ol><li>The acids are CH₃COOH on the left and HPO₄²⁻ on the right.</li><li>Kₑq = Kₐ(CH₃COOH)/Kₐ(HPO₄²⁻) = (1.8 × 10<sup>-5</sup>)/(2.2 × 10<sup>-13</sup>) ≈ 8.2 × 10<sup>7</sup>.</li></ol><p class="answer"><strong>Result</strong> CH₃COOH + PO₄³⁻ ⇌ CH₃COO⁻ + HPO₄²⁻. The products are favoured because Kₑq &gt; 1.</p></div></details>
+    </article>
+    <article class="exercise" id="q40" data-number="40">
+      <h3><a href="#q40" aria-label="Link to exercise 40">#40</a> Write the reaction, then test its direction</h3>
+      <ul class="prompts"><li><b>(a) </b>Write the principal proton transfer for HSO₄⁻ and NO₂⁻ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(b) </b>Write the principal proton transfer for H₃PO₄ and HPO₄²⁻ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(c) </b>Write the principal proton transfer for HCO₃⁻ and HSO₃⁻ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(d) </b>Write the principal proton transfer for NH₄F and identify the favoured side. Ignore separate reactions with water.</li><li><b>(e) </b>Write the principal proton transfer for HSO₃⁻ and HC₂O₄⁻ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(f) </b>Write the principal proton transfer for H₂O₂ and HS⁻ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(g) </b>Write the principal proton transfer for (NH₄)₂CO₃ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(h) </b>Write the principal proton transfer for H₂S and NO₂⁻ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(i) </b>Write the principal proton transfer for Cr(H₂O)₆³⁺ and H₂PO₄⁻ and identify the favoured side. Ignore separate reactions with water.</li><li><b>(j) </b>Write the principal proton transfer for H₂C₆H₅O₇⁻ and HSO₃⁻ and identify the favoured side. Ignore separate reactions with water.</li></ul>
+      
+      <details><summary>Show worked solution for #40</summary><div class="part"><h4>Part (a)</h4><ol><li>HSO₄⁻ loses H⁺ to give SO₄²⁻. NO₂⁻ accepts H⁺ to give HNO₂. The acids are HSO₄⁻ on the left and HNO₂ on the right.</li><li>Kₑq = Kₐ(HSO₄⁻)/Kₐ(HNO₂) = (0.012)/(4.6 × 10<sup>-4</sup>) ≈ 26.</li></ol><p class="answer"><strong>Result</strong> HSO₄⁻ + NO₂⁻ ⇌ SO₄²⁻ + HNO₂. The products are favoured because Kₑq &gt; 1.</p></div><div class="part"><h4>Part (b)</h4><ol><li>H₃PO₄ loses H⁺ to give H₂PO₄⁻. HPO₄²⁻ accepts H⁺ to give H₂PO₄⁻. The acids are H₃PO₄ on the left and H₂PO₄⁻ on the right.</li><li>Kₑq = Kₐ(H₃PO₄)/Kₐ(H₂PO₄⁻) = (0.0075)/(6.2 × 10<sup>-8</sup>) ≈ 1.2 × 10<sup>5</sup>.</li></ol><p class="answer"><strong>Result</strong> H₃PO₄ + HPO₄²⁻ ⇌ H₂PO₄⁻ + H₂PO₄⁻. The products are favoured because Kₑq &gt; 1.</p></div><div class="part"><h4>Part (c)</h4><ol><li>HSO₃⁻ loses H⁺ to give SO₃²⁻. HCO₃⁻ accepts H⁺ to give H₂CO₃. The acids are HSO₃⁻ on the left and H₂CO₃ on the right.</li><li>Kₑq = Kₐ(HSO₃⁻)/Kₐ(H₂CO₃) = (1.0 × 10<sup>-7</sup>)/(4.3 × 10<sup>-7</sup>) ≈ 0.23.</li></ol><p class="answer"><strong>Result</strong> HSO₃⁻ + HCO₃⁻ ⇌ SO₃²⁻ + H₂CO₃. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (d)</h4><ol><li>NH₄⁺ loses H⁺ to give NH₃. F⁻ accepts H⁺ to give HF. The acids are NH₄⁺ on the left and HF on the right.</li><li>Kₑq = Kₐ(NH₄⁺)/Kₐ(HF) = (5.6 × 10<sup>-10</sup>)/(3.5 × 10<sup>-4</sup>) ≈ 1.6 × 10<sup>-6</sup>.</li></ol><p class="answer"><strong>Result</strong> NH₄⁺ + F⁻ ⇌ NH₃ + HF. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (e)</h4><ol><li>HC₂O₄⁻ loses H⁺ to give C₂O₄²⁻. HSO₃⁻ accepts H⁺ to give H₂SO₃. The acids are HC₂O₄⁻ on the left and H₂SO₃ on the right.</li><li>Kₑq = Kₐ(HC₂O₄⁻)/Kₐ(H₂SO₃) = (6.4 × 10<sup>-5</sup>)/(0.015) ≈ 0.0043.</li></ol><p class="answer"><strong>Result</strong> HC₂O₄⁻ + HSO₃⁻ ⇌ C₂O₄²⁻ + H₂SO₃. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (f)</h4><ol><li>H₂O₂ loses H⁺ to give HO₂⁻. HS⁻ accepts H⁺ to give H₂S. The acids are H₂O₂ on the left and H₂S on the right.</li><li>Kₑq = Kₐ(H₂O₂)/Kₐ(H₂S) = (2.4 × 10<sup>-12</sup>)/(9.1 × 10<sup>-8</sup>) ≈ 2.6 × 10<sup>-5</sup>.</li></ol><p class="answer"><strong>Result</strong> H₂O₂ + HS⁻ ⇌ HO₂⁻ + H₂S. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (g)</h4><ol><li>NH₄⁺ loses H⁺ to give NH₃. CO₃²⁻ accepts H⁺ to give HCO₃⁻. The acids are NH₄⁺ on the left and HCO₃⁻ on the right.</li><li>Kₑq = Kₐ(NH₄⁺)/Kₐ(HCO₃⁻) = (5.6 × 10<sup>-10</sup>)/(5.6 × 10<sup>-11</sup>) ≈ 10.</li></ol><p class="answer"><strong>Result</strong> NH₄⁺ + CO₃²⁻ ⇌ NH₃ + HCO₃⁻. The products are favoured because Kₑq &gt; 1.</p></div><div class="part"><h4>Part (h)</h4><ol><li>H₂S loses H⁺ to give HS⁻. NO₂⁻ accepts H⁺ to give HNO₂. The acids are H₂S on the left and HNO₂ on the right.</li><li>Kₑq = Kₐ(H₂S)/Kₐ(HNO₂) = (9.1 × 10<sup>-8</sup>)/(4.6 × 10<sup>-4</sup>) ≈ 2.0 × 10<sup>-4</sup>.</li></ol><p class="answer"><strong>Result</strong> H₂S + NO₂⁻ ⇌ HS⁻ + HNO₂. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (i)</h4><ol><li>Cr(H₂O)₆³⁺ loses H⁺ to give Cr(H₂O)₅(OH)²⁺. H₂PO₄⁻ accepts H⁺ to give H₃PO₄. The acids are Cr(H₂O)₆³⁺ on the left and H₃PO₄ on the right.</li><li>Kₑq = Kₐ(Cr(H₂O)₆³⁺)/Kₐ(H₃PO₄) = (1.5 × 10<sup>-4</sup>)/(0.0075) ≈ 0.020.</li></ol><p class="answer"><strong>Result</strong> Cr(H₂O)₆³⁺ + H₂PO₄⁻ ⇌ Cr(H₂O)₅(OH)²⁺ + H₃PO₄. The reactants are favoured because Kₑq &lt; 1.</p></div><div class="part"><h4>Part (j)</h4><ol><li>H₂C₆H₅O₇⁻ loses H⁺ to give HC₆H₅O₇²⁻. HSO₃⁻ accepts H⁺ to give H₂SO₃. The acids are H₂C₆H₅O₇⁻ on the left and H₂SO₃ on the right.</li><li>Kₑq = Kₐ(H₂C₆H₅O₇⁻)/Kₐ(H₂SO₃) = (1.7 × 10<sup>-5</sup>)/(0.015) ≈ 0.0011.</li></ol><p class="answer"><strong>Result</strong> H₂C₆H₅O₇⁻ + HSO₃⁻ ⇌ HC₆H₅O₇²⁻ + H₂SO₃. The reactants are favoured because Kₑq &lt; 1.</p></div></details>
+    </article>
+    <article class="exercise" id="q41" data-number="41">
+      <h3><a href="#q41" aria-label="Link to exercise 41">#41</a> Pairing stronger acids with weaker bases</h3>
+      <ul class="prompts"><li><b>(a) </b>In H₂Te + HSe⁻ ⇌ HTe⁻ + H₂Se, which acid is stronger?</li><li><b>(b) </b>Which of the two conjugate bases is stronger?</li><li><b>(c) </b>Label each of the four species as the stronger acid, stronger base, weaker acid or weaker base.</li></ul>
+      
+      <details><summary>Show worked solution for #41</summary><div class="part"><h4>Part (a)</h4><ol><li>H₂Te and H₂Se are the protonated forms of HTe⁻ and HSe⁻. The strength table places H₂Te above H₂Se.</li></ol><p class="answer"><strong>Result</strong> H₂Te.</p></div><div class="part"><h4>Part (b)</h4><ol><li>HSe⁻ comes from H₂Se, the weaker of the acids. The smaller the conjugate acid’s Kₐ, the larger the base’s Kᵦ.</li></ol><p class="answer"><strong>Result</strong> HSe⁻.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Start with the stronger acid on the left. Its conjugate base must be the weaker base, while the weaker acid on the right has the stronger base on the left.</li></ol><p class="answer"><strong>Result</strong> H₂Te: stronger acid. HSe⁻: stronger base. HTe⁻: weaker base. H₂Se: weaker acid.</p></div></details>
+    </article>
+    <article class="exercise" id="q42" data-number="42">
+      <h3><a href="#q42" aria-label="Link to exercise 42">#42</a> Is Kₑq above or below one?</h3>
+      <ul class="prompts"><li>Decide whether the equilibrium constant for HSO₄⁻ + NH₃ ⇌ SO₄²⁻ + NH₄⁺ is larger or smaller than 1.</li></ul>
+      
+      <details><summary>Show worked solution for #42</summary><div class="part"><ol><li>The acids are HSO₄⁻ (left) and NH₄⁺ (right). Divide their Kₐ values in that order.</li></ol><p class="answer"><strong>Result</strong> Kₑq = (1.2 × 10<sup>-2</sup>)/(5.6 × 10<sup>-10</sup>) ≈ 2.1 × 10<sup>7</sup>, so it is greater than 1.</p></div></details>
+    </article>
+    <article class="exercise" id="q43" data-number="43">
+      <h3><a href="#q43" aria-label="Link to exercise 43">#43</a> Reading strength from an equilibrium direction</h3>
+      <ul class="prompts"><li><b>(a) </b>X⁻ + HA ⇌ HX + A⁻ favours reactants. Identify the two bases.</li><li><b>(b) </b>Which base is weaker? Explain.</li></ul>
+      
+      <details><summary>Show worked solution for #43</summary><div class="part"><h4>Part (a)</h4><ol><li>For each conjugate pair, look for the species that could accept an H⁺ to make the other.</li></ol><p class="answer"><strong>Result</strong> The bases are X⁻ and A⁻.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Kₑq = Kₐ(HA)/Kₐ(HX) &lt; 1, so HX is the stronger acid. The conjugate of HX is X⁻.</li></ol><p class="answer"><strong>Result</strong> X⁻ is the weaker base.</p></div></details>
+    </article>
+    <article class="exercise" id="q44" data-number="44">
+      <h3><a href="#q44" aria-label="Link to exercise 44">#44</a> Strength and a concentration change</h3>
+      <ul class="prompts"><li><b>(a) </b>Se²⁻ + HSO₄⁻ ⇌ HSe⁻ + SO₄²⁻ favours products. Compare the two acids.</li><li><b>(b) </b>What happens to this equilibrium when NaHSe is added?</li></ul>
+      
+      <details><summary>Show worked solution for #44</summary><div class="part"><h4>Part (a)</h4><ol><li>HSO₄⁻ donates the proton going right, while HSe⁻ donates going left. Product favouring means Kₐ(HSO₄⁻)/Kₐ(HSe⁻) &gt; 1.</li></ol><p class="answer"><strong>Result</strong> HSO₄⁻ is the stronger acid.</p></div><div class="part"><h4>Part (b)</h4><ol><li>NaHSe dissociates and adds product HSe⁻. The increase in product concentration raises Q above Kₑq.</li></ol><p class="answer"><strong>Result</strong> The system shifts left to consume part of the newly added HSe⁻.</p></div></details>
+    </article>
+    <article class="exercise" id="q45" data-number="45">
+      <h3><a href="#q45" aria-label="Link to exercise 45">#45</a> Ranking four acids using three Kₑq values</h3>
+      <ul class="prompts"><li>Order HOI, H₃GeO₄, HOCl and HOBr by acid strength, using HOI + H₂GeO₄⁻ ⇌ OI⁻ + H₃GeO₄ (K = 8.8 × 10<sup>-3</sup>), HOCl + OBr⁻ ⇌ OCl⁻ + HOBr (K = 14), and HOBr + H₂GeO₄⁻ ⇌ OBr⁻ + H₃GeO₄ (K = 7.9 × 10<sup>2</sup>).</li></ul>
+      
+      <details><summary>Show worked solution for #45</summary><div class="part"><ol><li>For each reaction, K is the left acid’s Kₐ divided by the right acid’s Kₐ.</li><li>The first K is below 1, so HOI is weaker than H₃GeO₄. The second K is above 1, so HOCl is stronger than HOBr. The third K is above 1, so HOBr is stronger than H₃GeO₄.</li></ol><p class="answer"><strong>Result</strong> From strongest to weakest: HOCl &gt; HOBr &gt; H₃GeO₄ &gt; HOI.</p></div></details>
+    </article>
+    <article class="exercise" id="q46" data-number="46">
+      <h3><a href="#q46" aria-label="Link to exercise 46">#46</a> Predicting reaction with fluoride</h3>
+      <ul class="prompts"><li>Compare H₂SO₃, H₃PO₄ and HCOOH. Which forms a reactant-favoured proton-transfer equilibrium with F⁻?</li></ul>
+      
+      <details><summary>Show worked solution for #46</summary><div class="part"><ol><li>Write HX + F⁻ ⇌ X⁻ + HF. This favours reactants if Kₐ(HX) is less than Kₐ(HF) = 3.5 × 10<sup>-4</sup>.</li><li>The ratios are 1.5 × 10<sup>-2</sup>/(3.5 × 10<sup>-4</sup>) ≈ 43 for H₂SO₃; 7.5 × 10<sup>-3</sup>/(3.5 × 10<sup>-4</sup>) ≈ 21 for H₃PO₄; and 1.8 × 10<sup>-4</sup>/(3.5 × 10<sup>-4</sup>) ≈ 0.51 for HCOOH.</li></ol><p class="answer"><strong>Result</strong> Only HCOOH gives Kₑq below 1.</p></div></details>
+    </article>
+  </section>
+  <section class="exercise-group" id="ph" aria-labelledby="ph-title">
+    <h2 id="ph-title">pH, pOH and neutralization</h2>
+    <p class="pages">Hebden pp. 134–144</p>
+    <article class="exercise" id="q47" data-number="47">
+      <h3><a href="#q47" aria-label="Link to exercise 47">#47</a> Base-ten logarithms</h3>
+      <ul class="prompts"><li><b>(a) </b>Find log₁₀ of 100.</li><li><b>(b) </b>Find log₁₀ of the power of ten in part (b).</li><li><b>(c) </b>Find log₁₀ of 0.001.</li><li><b>(d) </b>Find log₁₀ of 5.59 × 10^n, with the exponent in part (d).</li><li><b>(e) </b>Find log₁₀ of 1.0.</li><li><b>(f) </b>Find log₁₀ of 3.67 × 10^n, with the exponent in part (f).</li></ul>
+      <p class="source-note">The signed exponents in (b), (d) and (f) need a clearer copy of p. 134. Their solutions show the calculation in terms of the printed exponent.</p>
+      <details><summary>Show worked solution for #47</summary><div class="part"><h4>Part (a)</h4><ol><li>10² = 100.</li></ol><p class="answer"><strong>Result</strong> The logarithm is 2.</p></div><div class="part"><h4>Part (b)</h4><ol><li>For a value written as 10^n, ask which exponent on 10 gives that number.</li></ol><p class="answer"><strong>Result</strong> The logarithm is the printed exponent n.</p></div><div class="part"><h4>Part (c)</h4><ol><li>0.001 = 1/1000 = 10<sup>-3</sup>.</li></ol><p class="answer"><strong>Result</strong> The logarithm is −3.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Split the product: log(5.59 × 10^n) = log(5.59) + log(10^n). Evaluate log(5.59) ≈ 0.7474.</li></ol><p class="answer"><strong>Result</strong> The logarithm is n + 0.7474.</p></div><div class="part"><h4>Part (e)</h4><ol><li>10⁰ = 1.0.</li></ol><p class="answer"><strong>Result</strong> The logarithm is 0.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Split the product: log(3.67 × 10^n) = log(3.67) + n. Evaluate log(3.67) ≈ 0.5647.</li></ol><p class="answer"><strong>Result</strong> The logarithm is n + 0.5647.</p></div></details>
+    </article>
+    <article class="exercise" id="q48" data-number="48">
+      <h3><a href="#q48" aria-label="Link to exercise 48">#48</a> Antilogarithms</h3>
+      <ul class="prompts"><li><b>(a) </b>Find the base-ten antilog of 2.</li><li><b>(b) </b>Find the base-ten antilog of -3.</li><li><b>(c) </b>Find the base-ten antilog of 4.</li><li><b>(d) </b>Find the base-ten antilog of 2.363.</li><li><b>(e) </b>Find the base-ten antilog of -6.155.</li><li><b>(f) </b>Find the base-ten antilog of -8.908.</li></ul>
+      
+      <details><summary>Show worked solution for #48</summary><div class="part"><h4>Part (a)</h4><ol><li>An antilog inverts log₁₀, so raise 10 to the supplied exponent: 10^(2).</li></ol><p class="answer"><strong>Result</strong> The result is 100.0.</p></div><div class="part"><h4>Part (b)</h4><ol><li>An antilog inverts log₁₀, so raise 10 to the supplied exponent: 10^(-3).</li></ol><p class="answer"><strong>Result</strong> The result is 0.001000.</p></div><div class="part"><h4>Part (c)</h4><ol><li>An antilog inverts log₁₀, so raise 10 to the supplied exponent: 10^(4).</li></ol><p class="answer"><strong>Result</strong> The result is 1.000 × 10<sup>4</sup>.</p></div><div class="part"><h4>Part (d)</h4><ol><li>An antilog inverts log₁₀, so raise 10 to the supplied exponent: 10^(2.363).</li></ol><p class="answer"><strong>Result</strong> The result is 230.7.</p></div><div class="part"><h4>Part (e)</h4><ol><li>An antilog inverts log₁₀, so raise 10 to the supplied exponent: 10^(-6.155).</li></ol><p class="answer"><strong>Result</strong> The result is 6.998 × 10<sup>-7</sup>.</p></div><div class="part"><h4>Part (f)</h4><ol><li>An antilog inverts log₁₀, so raise 10 to the supplied exponent: 10^(-8.908).</li></ol><p class="answer"><strong>Result</strong> The result is 1.236 × 10<sup>-9</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q49" data-number="49">
+      <h3><a href="#q49" aria-label="Link to exercise 49">#49</a> From concentration to pH and pOH</h3>
+      <ul class="prompts"><li><b>(a) </b>Find pH and pOH using [H₃O⁺] = 1.0 × 10^n M, where n is the signed exponent in part (a).</li><li><b>(b) </b>Find pH and pOH using [OH⁻] = 7.53 × 10^n M, where n is the signed exponent in part (b).</li><li><b>(c) </b>Find pH and pOH using [OH⁻] = 4.9 × 10^n M, where n is the signed exponent in part (c).</li><li><b>(d) </b>Find pH and pOH given [H₃O⁺] = 12.5 M.</li><li><b>(e) </b>Find pH and pOH given [OH⁻] = 0.0125 M.</li><li><b>(f) </b>Find pH and pOH given [H₃O⁺] = 1.0 M.</li><li><b>(g) </b>Find pH and pOH using [H₃O⁺] = 5.2 × 10^n M, where n is the signed exponent in part (g).</li><li><b>(h) </b>Find pH and pOH given [OH⁻] = 8.51 × 10<sup>-5</sup> M.</li></ul>
+      <p class="source-note">The signed exponents in (a), (b), (c) and (g) need a clearer copy of p. 139. The worked steps keep those exponents as n.</p>
+      <details><summary>Show worked solution for #49</summary><div class="part"><h4>Part (a)</h4><ol><li>Use the log product rule. pH = −log₁₀(1.0 × 10^n) = −n − log₁₀(1.0) = −n − 0.0000.</li><li>pOH = 14.00 − pH. Round both logarithmic results to the number of significant figures in the coefficient.</li></ol><p class="answer"><strong>Result</strong> pH = −n − 0.0000 and pOH = 14.00 + n + 0.0000 before rounding.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Use the log product rule. pOH = −log₁₀(7.53 × 10^n) = −n − log₁₀(7.53) = −n − 0.8768.</li><li>pH = 14.00 − pOH. Round both logarithmic results to the number of significant figures in the coefficient.</li></ol><p class="answer"><strong>Result</strong> pOH = −n − 0.8768 and pH = 14.00 + n + 0.8768 before rounding.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Use the log product rule. pOH = −log₁₀(4.9 × 10^n) = −n − log₁₀(4.9) = −n − 0.6902.</li><li>pH = 14.00 − pOH. Round both logarithmic results to the number of significant figures in the coefficient.</li></ol><p class="answer"><strong>Result</strong> pOH = −n − 0.6902 and pH = 14.00 + n + 0.6902 before rounding.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Start with the quantity directly defined by this concentration. pH = −log₁₀(12.5) = -1.09691.</li><li>At 25 °C, pOH = 14.00 − (-1.09691). Keep 3 digits after the decimal point for a 3-significant-digit concentration.</li></ol><p class="answer"><strong>Result</strong> pH = -1.097 and pOH = 15.097.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Start with the quantity directly defined by this concentration. pOH = −log₁₀(0.0125) = 1.90309.</li><li>At 25 °C, pH = 14.00 − (1.90309). Keep 3 digits after the decimal point for a 3-significant-digit concentration.</li></ol><p class="answer"><strong>Result</strong> pOH = 1.903 and pH = 12.097.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Start with the quantity directly defined by this concentration. pH = −log₁₀(1.0) = -0.00000.</li><li>At 25 °C, pOH = 14.00 − (-0.00000). Keep 2 digits after the decimal point for a 2-significant-digit concentration.</li></ol><p class="answer"><strong>Result</strong> pH = -0.00 and pOH = 14.00.</p></div><div class="part"><h4>Part (g)</h4><ol><li>Use the log product rule. pH = −log₁₀(5.2 × 10^n) = −n − log₁₀(5.2) = −n − 0.7160.</li><li>pOH = 14.00 − pH. Round both logarithmic results to the number of significant figures in the coefficient.</li></ol><p class="answer"><strong>Result</strong> pH = −n − 0.7160 and pOH = 14.00 + n + 0.7160 before rounding.</p></div><div class="part"><h4>Part (h)</h4><ol><li>Start with the quantity directly defined by this concentration. pOH = −log₁₀(8.51 × 10<sup>-5</sup>) = 4.07007.</li><li>At 25 °C, pH = 14.00 − (4.07007). Keep 3 digits after the decimal point for a 3-significant-digit concentration.</li></ol><p class="answer"><strong>Result</strong> pOH = 4.070 and pH = 9.930.</p></div></details>
+    </article>
+    <article class="exercise" id="q50" data-number="50">
+      <h3><a href="#q50" aria-label="Link to exercise 50">#50</a> From pH or pOH to concentrations</h3>
+      <ul class="prompts"><li><b>(a) </b>Find both ion concentrations given pH = 3.0.</li><li><b>(b) </b>Find both ion concentrations given pOH = 5.633.</li><li><b>(c) </b>Find both ion concentrations given pH = 6.413.</li><li><b>(d) </b>Find both ion concentrations given pH = 8.50.</li><li><b>(e) </b>Find both ion concentrations given pH = -0.55.</li><li><b>(f) </b>Find both ion concentrations given pOH = 11.542.</li><li><b>(g) </b>Find both ion concentrations given pOH = 9.561.</li><li><b>(h) </b>Find both ion concentrations given pH = 2.65.</li></ul>
+      
+      <details><summary>Show worked solution for #50</summary><div class="part"><h4>Part (a)</h4><ol><li>At 25 °C, pOH = 14.00 − (3.0) = 11.0.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(-3.0) ≈ 0.001 M and [OH⁻] = 10^(-11.0) ≈ 1 × 10<sup>-11</sup> M.</p></div><div class="part"><h4>Part (b)</h4><ol><li>At 25 °C, pH = 14.00 − (5.633) = 8.367.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(-8.367) ≈ 4.30 × 10<sup>-9</sup> M and [OH⁻] = 10^(-5.633) ≈ 2.33 × 10<sup>-6</sup> M.</p></div><div class="part"><h4>Part (c)</h4><ol><li>At 25 °C, pOH = 14.00 − (6.413) = 7.587.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(-6.413) ≈ 3.86 × 10<sup>-7</sup> M and [OH⁻] = 10^(-7.587) ≈ 2.59 × 10<sup>-8</sup> M.</p></div><div class="part"><h4>Part (d)</h4><ol><li>At 25 °C, pOH = 14.00 − (8.50) = 5.50.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(-8.50) ≈ 3.2 × 10<sup>-9</sup> M and [OH⁻] = 10^(-5.50) ≈ 3.2 × 10<sup>-6</sup> M.</p></div><div class="part"><h4>Part (e)</h4><ol><li>At 25 °C, pOH = 14.00 − (-0.55) = 14.55.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(0.55) ≈ 3.5 M and [OH⁻] = 10^(-14.55) ≈ 2.8 × 10<sup>-15</sup> M.</p></div><div class="part"><h4>Part (f)</h4><ol><li>At 25 °C, pH = 14.00 − (11.542) = 2.458.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(-2.458) ≈ 0.00348 M and [OH⁻] = 10^(-11.542) ≈ 2.87 × 10<sup>-12</sup> M.</p></div><div class="part"><h4>Part (g)</h4><ol><li>At 25 °C, pH = 14.00 − (9.561) = 4.439.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(-4.439) ≈ 3.64 × 10<sup>-5</sup> M and [OH⁻] = 10^(-9.561) ≈ 2.75 × 10<sup>-10</sup> M.</p></div><div class="part"><h4>Part (h)</h4><ol><li>At 25 °C, pOH = 14.00 − (2.65) = 11.35.</li><li>Undo the logarithms using [H₃O⁺] = 10^(−pH) and [OH⁻] = 10^(−pOH). The decimal places in the given p-value set the significant figures in its antilog.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 10^(-2.65) ≈ 0.0022 M and [OH⁻] = 10^(-11.35) ≈ 4.5 × 10<sup>-12</sup> M.</p></div></details>
+    </article>
+    <article class="exercise" id="q51" data-number="51">
+      <h3><a href="#q51" aria-label="Link to exercise 51">#51</a> What warming does to pH, pOH and pK𝑤</h3>
+      <ul class="prompts"><li><b>(a) </b>The ionization of pure water absorbs 59 kJ as written. How does its pH change as the temperature rises?</li><li><b>(b) </b>How does pOH change as the water warms?</li><li><b>(c) </b>How does pK𝑤 change as the water warms?</li></ul>
+      
+      <details><summary>Show worked solution for #51</summary><div class="part"><h4>Part (a)</h4><ol><li>Heat is a reactant in the given equilibrium. Add heat and the right side is favoured, producing more H₃O⁺ and OH⁻. A larger [H₃O⁺] has a larger log and hence a smaller negative log.</li></ol><p class="answer"><strong>Result</strong> pH decreases.</p></div><div class="part"><h4>Part (b)</h4><ol><li>The same rightward shift increases [OH⁻]. Because pOH is −log[OH⁻], that increase lowers pOH.</li></ol><p class="answer"><strong>Result</strong> pOH decreases.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Both ion concentrations rise, so K𝑤 = [H₃O⁺][OH⁻] grows. Its negative logarithm moves in the opposite direction.</li></ol><p class="answer"><strong>Result</strong> pK𝑤 decreases. The water stays neutral because [H₃O⁺] = [OH⁻].</p></div></details>
+    </article>
+    <article class="exercise" id="q52" data-number="52">
+      <h3><a href="#q52" aria-label="Link to exercise 52">#52</a> Neutral water at 60 °C</h3>
+      <ul class="prompts"><li>At 60 °C pK𝑤 = 13.018. Find pH, pOH, [H₃O⁺] and [OH⁻] in pure water.</li></ul>
+      
+      <details><summary>Show worked solution for #52</summary><div class="part"><ol><li>Pure water has [H₃O⁺] = [OH⁻], so its pH and pOH are equal. At this temperature their sum is 13.018.</li><li>Each p-value is 13.018/2 = 6.509. Undo the negative log: 10^(-6.509) ≈ 3.10 × 10<sup>-7</sup> M.</li></ol><p class="answer"><strong>Result</strong> pH = pOH = 6.509. Both ion concentrations are 3.10 × 10<sup>-7</sup> M.</p></div></details>
+    </article>
+    <article class="exercise" id="q53" data-number="53">
+      <h3><a href="#q53" aria-label="Link to exercise 53">#53</a> Conductivity from two pH readings</h3>
+      <ul class="prompts"><li>Two 0.5 M weak acids have pH 3.75 (HA) and 5.84 (HB). Which solution is expected to conduct better?</li></ul>
+      
+      <details><summary>Show worked solution for #53</summary><div class="part"><ol><li>Calculate hydronium from each pH. HA gives 10^(-3.75) ≈ 1.8 × 10<sup>-4</sup> M. HB gives 10^(-5.84) ≈ 1.4 × 10<sup>-6</sup> M.</li><li>For each monoprotic acid, one conjugate-base ion forms for every hydronium ion. Assuming comparable ion mobilities, the much larger ion concentration explains the conductivity difference.</li></ol><p class="answer"><strong>Result</strong> HA is expected to conduct better.</p></div></details>
+    </article>
+    <article class="exercise" id="q54" data-number="54">
+      <h3><a href="#q54" aria-label="Link to exercise 54">#54</a> Spotting a water-equilibrium error</h3>
+      <ul class="prompts"><li>A claim predicts extreme acidification after 0.050 mL of 5.0 × 10<sup>-7</sup> M NaOH is diluted into 1.37 × 10<sup>21</sup> L. Test the claim.</li></ul>
+      
+      <details><summary>Show worked solution for #54</summary><div class="part"><ol><li>Convert 0.050 mL to 5.0 × 10<sup>-5</sup> L. The quantity of added NaOH is (5.0 × 10<sup>-7</sup>)(5.0 × 10<sup>-5</sup>) = 2.5 × 10<sup>-11</sup> mol. Spread out, the added base amounts to about 1.8 × 10<sup>-32</sup> M.</li><li>The error is setting total equilibrium [OH⁻] equal to this tiny added amount. Even pure water already contains about 1.0 × 10<sup>-7</sup> M OH⁻ at 25 °C.</li><li>In the pure-water model, charge balance is [OH⁻] − [H₃O⁺] = added base. Combined with the K𝑤 expression, this leaves both near 1.0 × 10<sup>-7</sup> M. Seawater has existing ions and buffering as well.</li></ol><p class="answer"><strong>Result</strong> Reject the claim. The modeled drop cannot make the water strongly acidic.</p></div></details>
+    </article>
+    <article class="exercise" id="q55" data-number="55">
+      <h3><a href="#q55" aria-label="Link to exercise 55">#55</a> Acidic, neutral or basic at 25 °C</h3>
+      <ul class="prompts"><li><b>(a–d) </b>Classify the values in parts (a)–(d) using the printed values on p. 141.</li><li><b>(e) </b>Classify a solution with pOH = 7.</li><li><b>(f) </b>Classify a solution with [H₃O⁺] = 5 × 10<sup>-7</sup> M.</li><li><b>(g) </b>Classify a solution at pH 8.</li><li><b>(h) </b>Classify a solution with [OH⁻] = 0.008 M.</li><li><b>(i) </b>Classify a solution with [OH⁻] = 1 × 10<sup>-7</sup> M.</li><li><b>(j) </b>Classify a solution with pOH = 7.5.</li></ul>
+      <p class="source-note">The givens for (a)–(d) need a clearer copy of p. 141. The solution gives the classification rule for those four parts and classifies the visible givens in (e)–(j).</p>
+      <details><summary>Show worked solution for #55</summary><div class="part"><h4>Part (a–d)</h4><ol><li>For pH, compare with 7.00. A lower pH is acidic and a higher pH is basic. For pOH, reverse those classifications.</li></ol><p class="answer"><strong>Result</strong> For [H₃O⁺], above 1.0 × 10<sup>-7</sup> M is acidic. For [OH⁻], above 1.0 × 10<sup>-7</sup> M is basic. Equality to the comparison value is neutral.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Use pH = 14 − 7 = 7. Both ion concentrations are 10<sup>-7</sup> M.</li></ol><p class="answer"><strong>Result</strong> Neutral.</p></div><div class="part"><h4>Part (f)</h4><ol><li>Hydronium exceeds its neutral-water concentration. K𝑤/[H₃O⁺] = 2 × 10<sup>-8</sup> M OH⁻, so hydronium exceeds hydroxide.</li></ol><p class="answer"><strong>Result</strong> Acidic.</p></div><div class="part"><h4>Part (g)</h4><ol><li>At 25 °C this is above neutral pH. The hydronium concentration is 1 × 10<sup>-8</sup> M, and pOH is 6.</li></ol><p class="answer"><strong>Result</strong> Basic.</p></div><div class="part"><h4>Part (h)</h4><ol><li>pOH = −log(0.008) ≈ 2.10. Then pH ≈ 14.00 − 2.10 = 11.90.</li></ol><p class="answer"><strong>Result</strong> Basic.</p></div><div class="part"><h4>Part (i)</h4><ol><li>Divide K𝑤 by [OH⁻] to find [H₃O⁺] = 1 × 10<sup>-7</sup> M as well.</li></ol><p class="answer"><strong>Result</strong> Neutral.</p></div><div class="part"><h4>Part (j)</h4><ol><li>pH = 14.0 − 7.5 = 6.5. This is below 7 at 25 °C.</li></ol><p class="answer"><strong>Result</strong> Acidic.</p></div></details>
+    </article>
+    <article class="exercise" id="q56" data-number="56">
+      <h3><a href="#q56" aria-label="Link to exercise 56">#56</a> Counting powers of ten</h3>
+      <ul class="prompts"><li><b>(a) </b>pH rises by 2. What happens to [H₃O⁺]?</li><li><b>(b) </b>pH falls by 3. What happens to [H₃O⁺]?</li><li><b>(c) </b>pOH rises by 1. What happens to [H₃O⁺]?</li><li><b>(d) </b>pH falls by 2. What happens to [OH⁻]?</li></ul>
+      
+      <details><summary>Show worked solution for #56</summary><div class="part"><h4>Part (a)</h4><ol><li>Since [H₃O⁺] = 10^(−pH), adding 2 to pH multiplies [H₃O⁺] by 10<sup>-2</sup>.</li></ol><p class="answer"><strong>Result</strong> It becomes 1/100 as large.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Subtracting 3 from pH makes the exponent −pH larger by 3.</li></ol><p class="answer"><strong>Result</strong> It becomes 10³ = 1000 times as large.</p></div><div class="part"><h4>Part (c)</h4><ol><li>At fixed temperature pH + pOH is constant. If pOH rises by 1, pH drops by 1, then the exponent in 10^(−pH) rises by 1.</li></ol><p class="answer"><strong>Result</strong> Hydronium becomes 10 times as large.</p></div><div class="part"><h4>Part (d)</h4><ol><li>At fixed temperature, pOH rises by 2. The exponent in 10^(−pOH) falls by 2.</li></ol><p class="answer"><strong>Result</strong> Hydroxide becomes 1/100 as large.</p></div></details>
+    </article>
+    <article class="exercise" id="q57" data-number="57">
+      <h3><a href="#q57" aria-label="Link to exercise 57">#57</a> Removing hydroxide by precipitation</h3>
+      <ul class="prompts"><li>What would happen to the pH when 0.2 M zinc nitrate is added to 0.2 M NaOH?</li></ul>
+      
+      <details><summary>Show worked solution for #57</summary><div class="part"><ol><li>Zinc ions can remove dissolved hydroxide through Zn²⁺ + 2 OH⁻ → Zn(OH)₂(s). Addition also dilutes any hydroxide that remains.</li><li>As free [OH⁻] falls, pOH rises. At the same temperature pH falls by the same amount pOH rises.</li></ol><p class="answer"><strong>Result</strong> The pH decreases. The actual final pH requires the quantities mixed and any relevant equilibria.</p></div></details>
+    </article>
+    <article class="exercise" id="q58" data-number="58">
+      <h3><a href="#q58" aria-label="Link to exercise 58">#58</a> Strong acid–base mixture</h3>
+      <ul class="prompts"><li>Find the pH after mixing 50.0 mL of 0.150 M NaOH and 50.0 mL of 0.200 M HCl.</li></ul>
+      
+      <details><summary>Show worked solution for #58</summary><div class="part"><ol><li>HCl supplies one hydronium per formula unit. n(H₃O⁺) = (0.200)(0.0500) = 0.01000 mol.</li><li>NaOH supplies one OH⁻ per formula unit. n(OH⁻) = (0.150)(0.0500) = 0.00750 mol.</li><li>H₃O⁺ + OH⁻ → 2 H₂O. Subtract the smaller ion amount from the larger to get 0.0025000 mol of excess H₃O⁺.</li><li>Divide by total volume: [H₃O⁺] = (0.0025000 mol)/(0.100 L) = 0.025000 M. Then pH = −log(0.025000) = 1.60206.</li></ol><p class="answer"><strong>Result</strong> pH = 1.602.</p></div></details>
+    </article>
+    <article class="exercise" id="q59" data-number="59">
+      <h3><a href="#q59" aria-label="Link to exercise 59">#59</a> Strong acid–base mixture</h3>
+      <ul class="prompts"><li>Find the pOH of 75.0 mL of 0.200 M HBr mixed with 225.0 mL of 0.150 M KOH.</li></ul>
+      
+      <details><summary>Show worked solution for #59</summary><div class="part"><ol><li>n(H₃O⁺) from HBr = (0.200)(0.0750) = 0.01500 mol.</li><li>n(OH⁻) from KOH = (0.150)(0.2250) = 0.03375 mol.</li><li>H₃O⁺ + OH⁻ → 2 H₂O. Subtract the smaller ion amount from the larger to get 0.018750 mol of excess OH⁻.</li><li>Divide by total volume: [OH⁻] = (0.018750 mol)/(0.300 L) = 0.062500 M. Then pOH = −log(0.062500) = 1.20412.</li></ol><p class="answer"><strong>Result</strong> pOH = 1.204.</p></div></details>
+    </article>
+    <article class="exercise" id="q60" data-number="60">
+      <h3><a href="#q60" aria-label="Link to exercise 60">#60</a> Strong acid–base mixture</h3>
+      <ul class="prompts"><li>Find the pH after mixing 25.0 mL of 0.0420 M Ba(OH)₂ with 125.0 mL of 0.0120 M HCl.</li></ul>
+      
+      <details><summary>Show worked solution for #60</summary><div class="part"><ol><li>n(H₃O⁺) = (0.0120)(0.1250) = 0.001500 mol.</li><li>There are 2 hydroxides per Ba(OH)₂. n(OH⁻) = 2(0.0420)(0.0250) = 0.002100 mol.</li><li>H₃O⁺ + OH⁻ → 2 H₂O. Subtract the smaller ion amount from the larger to get 6.0000 × 10<sup>-4</sup> mol of excess OH⁻.</li><li>Divide by total volume: [OH⁻] = (6.0000 × 10<sup>-4</sup> mol)/(0.150 L) = 0.0040000 M. Then pOH = −log(0.0040000) = 2.39794. Subtract that value from 14.00.</li></ol><p class="answer"><strong>Result</strong> pH = 11.60.</p></div></details>
+    </article>
+    <article class="exercise" id="q61" data-number="61">
+      <h3><a href="#q61" aria-label="Link to exercise 61">#61</a> Strong acid–base mixture</h3>
+      <ul class="prompts"><li>Find the pOH after mixing 50.0 mL of 0.0185 M Sr(OH)₂ with 35.0 mL of solution containing 0.130 g HCl.</li></ul>
+      
+      <details><summary>Show worked solution for #61</summary><div class="part"><ol><li>The mass determines moles of HCl. n(H₃O⁺) = 0.130 g ÷ 36.46 g/mol = 0.0035656 mol.</li><li>Multiply Sr(OH)₂ moles by 2. n(OH⁻) = 2(0.0185)(0.0500) = 0.001850 mol.</li><li>H₃O⁺ + OH⁻ → 2 H₂O. Subtract the smaller ion amount from the larger to get 0.0017156 mol of excess H₃O⁺.</li><li>Divide by total volume: [H₃O⁺] = (0.0017156 mol)/(0.0850 L) = 0.020183 M. Then pH = −log(0.020183) = 1.69502. Subtract that value from 14.00.</li></ol><p class="answer"><strong>Result</strong> pOH = 12.30.</p></div></details>
+    </article>
+    <article class="exercise" id="q62" data-number="62">
+      <h3><a href="#q62" aria-label="Link to exercise 62">#62</a> Strong acid–base mixture</h3>
+      <ul class="prompts"><li>Find the pH when 100.0 mL containing 5.00 g KOH is mixed with 100.0 mL containing 6.00 g HCl.</li></ul>
+      
+      <details><summary>Show worked solution for #62</summary><div class="part"><ol><li>n(H₃O⁺) = 6.00 g ÷ 36.46 g/mol = 0.16456 mol.</li><li>n(OH⁻) = 5.00 g ÷ 56.11 g/mol = 0.08911 mol.</li><li>H₃O⁺ + OH⁻ → 2 H₂O. Subtract the smaller ion amount from the larger to get 0.075453 mol of excess H₃O⁺.</li><li>Divide by total volume: [H₃O⁺] = (0.075453 mol)/(0.200 L) = 0.37727 M. Then pH = −log(0.37727) = 0.42335.</li></ol><p class="answer"><strong>Result</strong> pH = 0.423.</p></div></details>
+    </article>
+    <article class="exercise" id="q63" data-number="63">
+      <h3><a href="#q63" aria-label="Link to exercise 63">#63</a> Equal acid and base amounts</h3>
+      <ul class="prompts"><li>Find pOH for 250.0 mL containing 6.08 g Sr(OH)₂ mixed with 100.0 mL containing 8.09 g HBr.</li></ul>
+      
+      <details><summary>Show worked solution for #63</summary><div class="part"><ol><li>Each Sr(OH)₂ releases two OH⁻, so n(OH⁻) = 2(6.08 g / 121.63 g/mol) ≈ 0.100 mol. Each HBr gives one hydronium, so n(H₃O⁺) = 8.09 g / 80.91 g/mol ≈ 0.100 mol.</li><li>The supplied masses give matching acid and base equivalents at the stated precision. In the textbook model they neutralize to make SrBr₂ and water.</li></ol><p class="answer"><strong>Result</strong> pOH ≈ 7.00 at 25 °C.</p></div></details>
+    </article>
+    <article class="exercise" id="q64" data-number="64">
+      <h3><a href="#q64" aria-label="Link to exercise 64">#64</a> Strong acid–base mixture</h3>
+      <ul class="prompts"><li>Add 0.450 g LiOH to 200.0 mL containing 9.50 g HI. Calculate pH for a final volume of 200.0 mL.</li></ul>
+      
+      <details><summary>Show worked solution for #64</summary><div class="part"><ol><li>n(H₃O⁺) = 9.50 g ÷ 127.91 g/mol ≈ 0.07427 mol.</li><li>n(OH⁻) = 0.450 g ÷ 23.95 g/mol ≈ 0.01879 mol.</li><li>H₃O⁺ + OH⁻ → 2 H₂O. Subtract the smaller ion amount from the larger to get 0.055482 mol of excess H₃O⁺.</li><li>Divide by total volume: [H₃O⁺] = (0.055482 mol)/(0.200 L) = 0.27741 M. Then pH = −log(0.27741) = 0.55688.</li></ol><p class="answer"><strong>Result</strong> pH = 0.557.</p></div></details>
+    </article>
+    <article class="exercise" id="q65" data-number="65">
+      <h3><a href="#q65" aria-label="Link to exercise 65">#65</a> Adding acid to reach a target pH</h3>
+      <ul class="prompts"><li>What mass of HCl(g) brings 2.000 L of 0.00120 M KOH to pH 10.875? Treat the volume as constant.</li></ul>
+      
+      <details><summary>Show worked solution for #65</summary><div class="part"><ol><li>Convert the target pH to pOH: 14.000 − 10.875 = 3.125. The target [OH⁻] is 10^(-3.125) = 7.499 × 10<sup>-4</sup> M.</li><li>Initial OH⁻ amount is (0.00120)(2.000) = 0.002400 mol. Final OH⁻ amount is (7.499 × 10<sup>-4</sup>)(2.000) = 0.001500 mol.</li><li>The difference, 0.000900 mol, reacts 1:1 with HCl. Multiply by 36.46 g/mol.</li></ol><p class="answer"><strong>Result</strong> Mass HCl ≈ 0.0328 g.</p></div></details>
+    </article>
+    <article class="exercise" id="q66" data-number="66">
+      <h3><a href="#q66" aria-label="Link to exercise 66">#66</a> Adding LiOH to reach a target pH</h3>
+      <ul class="prompts"><li>Find the mass of LiOH that brings 750.0 mL of 0.0550 M HCl to pH 2.500 with negligible volume change.</li></ul>
+      
+      <details><summary>Show worked solution for #66</summary><div class="part"><ol><li>A pH of 2.500 means [H₃O⁺] = 10^(-2.500) = 0.003162 M. Some excess acid must remain.</li><li>n(H₃O⁺) removed = (0.0550 − 0.003162) M × 0.7500 L = 0.038878 mol.</li><li>LiOH supplies one OH⁻ per mole. Multiply 0.038878 mol by 23.95 g/mol.</li></ol><p class="answer"><strong>Result</strong> Mass LiOH ≈ 0.931 g.</p></div></details>
+    </article>
+    <article class="exercise" id="q67" data-number="67">
+      <h3><a href="#q67" aria-label="Link to exercise 67">#67</a> Adding Ca(OH)₂ to reach a target pH</h3>
+      <ul class="prompts"><li>Find the mass of Ca(OH)₂ that brings 500.0 mL of 0.0150 M HBr to pH 2.750 with negligible volume change.</li></ul>
+      
+      <details><summary>Show worked solution for #67</summary><div class="part"><ol><li>The target [H₃O⁺] is 10^(-2.750) = 0.001778 M.</li><li>The OH⁻ needed is the hydronium loss: (0.0150 − 0.001778)(0.5000) = 0.006611 mol.</li><li>Each mole of Ca(OH)₂ supplies 2 mol of OH⁻, so use 0.003305 mol Ca(OH)₂. Multiply by 74.09 g/mol.</li></ol><p class="answer"><strong>Result</strong> Mass Ca(OH)₂ ≈ 0.245 g.</p></div></details>
+    </article>
+    <article class="exercise" id="q68" data-number="68">
+      <h3><a href="#q68" aria-label="Link to exercise 68">#68</a> Solubility and pH of calcium hydroxide</h3>
+      <ul class="prompts"><li><b>(a) </b>Calculate the pH of saturated Ca(OH)₂ using Kₛₚ = 3.88 × 10<sup>-5</sup>.</li><li><b>(b) </b>Why does adding HCl dissolve some solid from a saturated Ca(OH)₂ system?</li></ul>
+      
+      <details><summary>Show worked solution for #68</summary><div class="part"><h4>Part (a)</h4><ol><li>Ca(OH)₂(s) ⇌ Ca²⁺ + 2 OH⁻. If s dissolves per litre, the ion concentrations are s and 2s.</li><li>Kₛₚ = s(2s)² = 4s³. Solve s = ∛[(3.88 × 10<sup>-5</sup>)/4] = 0.02132 M.</li><li>[OH⁻] = 2s = 0.04264 M. pOH = −log(0.04264) = 1.370.</li></ol><p class="answer"><strong>Result</strong> pH = 14.000 − 1.370 = 12.630.</p></div><div class="part"><h4>Part (b)</h4><ol><li>HCl supplies hydronium. H₃O⁺ neutralizes dissolved OH⁻, lowering [OH⁻].</li><li>The drop in hydroxide lowers [Ca²⁺][OH⁻]² below Kₛₚ.</li></ol><p class="answer"><strong>Result</strong> More Ca(OH)₂ dissolves as the system moves back toward saturation.</p></div></details>
+    </article>
+  </section>
+  <section class="exercise-group" id="ice" aria-labelledby="ice-title">
+    <h2 id="ice-title">Weak acids, weak bases and ICE</h2>
+    <p class="pages">Hebden pp. 152–154</p>
+    <article class="exercise" id="q74" data-number="74">
+      <h3><a href="#q74" aria-label="Link to exercise 74">#74</a> Hydrogen sulfide ionization</h3>
+      <ul class="prompts"><li>Find [H₃O⁺] in 0.050 M H₂S.</li></ul>
+      
+      <details><summary>Show worked solution for #74</summary><div class="part"><ol><li>H₂S + H₂O ⇌ HS⁻ + H₃O⁺. Use the first ionization. HS⁻ contributes negligible additional hydronium.</li><li>ICE rows for weak species, conjugate and ion: I (0.0500, 0, 0), C (−x, +x, +x), E (0.0500 − x, x, x), in M.</li><li>Substitute into Kₐ = x²/(0.0500 − x) = 9.10 × 10<sup>-8</sup>. Rearranging gives x² + (9.10 × 10<sup>-8</sup>)x − (9.10 × 10<sup>-8</sup>)(0.0500) = 0. Take the positive root.</li><li>[H₃O⁺] = x = 6.74 × 10<sup>-5</sup> M. The change is 0.135% of the initial concentration.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] ≈ 6.7 × 10<sup>-5</sup> M.</p></div></details>
+    </article>
+    <article class="exercise" id="q75" data-number="75">
+      <h3><a href="#q75" aria-label="Link to exercise 75">#75</a> Hydrogen peroxide pH</h3>
+      <ul class="prompts"><li>Find the pH of 0.20 M H₂O₂.</li></ul>
+      
+      <details><summary>Show worked solution for #75</summary><div class="part"><ol><li>H₂O₂ + H₂O ⇌ HO₂⁻ + H₃O⁺. Use the textbook’s weak-ionization model. Water autoionization is small relative to this estimate.</li><li>ICE rows for weak species, conjugate and ion: I (0.200, 0, 0), C (−x, +x, +x), E (0.200 − x, x, x), in M.</li><li>Substitute into Kₐ = x²/(0.200 − x) = 2.40 × 10<sup>-12</sup>. Rearranging gives x² + (2.40 × 10<sup>-12</sup>)x − (2.40 × 10<sup>-12</sup>)(0.200) = 0. Take the positive root.</li><li>[H₃O⁺] = x = 6.93 × 10<sup>-7</sup> M. The change is 0.000346% of the initial concentration.</li><li>pH = −log(6.93 × 10<sup>-7</sup>) = 6.159.</li></ol><p class="answer"><strong>Result</strong> pH ≈ 6.16.</p></div></details>
+    </article>
+    <article class="exercise" id="q76" data-number="76">
+      <h3><a href="#q76" aria-label="Link to exercise 76">#76</a> Finding starting formic acid concentration</h3>
+      <ul class="prompts"><li>What initial HCOOH concentration gives pH 1.98?</li></ul>
+      
+      <details><summary>Show worked solution for #76</summary><div class="part"><ol><li>HCOOH + H₂O ⇌ HCOO⁻ + H₃O⁺. Use [H₃O⁺] = 10^(−pH) to get x = 0.01047 M.</li><li>ICE rows: I (C, 0, 0), C (−x, +x, +x), E (C − x, x, x), in M. The given pH fixes the amount that ionized, x.</li><li>Use Kₐ = x²/(C − x) = 1.80 × 10<sup>-4</sup>. Solve C = x + x²/K = 0.01047 + (0.01047)²/(1.80 × 10<sup>-4</sup>).</li></ol><p class="answer"><strong>Result</strong> Initial [HCOOH] ≈ 0.62 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q77" data-number="77">
+      <h3><a href="#q77" aria-label="Link to exercise 77">#77</a> Calculating the Kₐ of HX</h3>
+      <ul class="prompts"><li>A 0.250 M solution of HX has pH 1.357. Calculate Kₐ.</li></ul>
+      
+      <details><summary>Show worked solution for #77</summary><div class="part"><ol><li>HX + H₂O ⇌ X⁻ + H₃O⁺. Convert pH 1.357 to hydronium with 10^(−pH).</li><li>[H₃O⁺] = x = 0.043954 M. The ICE rows are I (0.250, 0, 0), C (−x, +x, +x), and E (0.250 − x, x, x), in M.</li><li>Keep the exact denominator. Kₐ = x²/(C − x) = (0.043954)²/(0.250 − 0.043954).</li></ol><p class="answer"><strong>Result</strong> Kₐ of the original solute = 0.00938.</p></div></details>
+    </article>
+    <article class="exercise" id="q78" data-number="78">
+      <h3><a href="#q78" aria-label="Link to exercise 78">#78</a> Carbon dioxide in water</h3>
+      <ul class="prompts"><li>Find the initial concentration of dissolved CO₂, modeled as H₂CO₃, that gives pH 4.18.</li></ul>
+      
+      <details><summary>Show worked solution for #78</summary><div class="part"><ol><li>H₂CO₃ + H₂O ⇌ HCO₃⁻ + H₃O⁺. Use [H₃O⁺] = 10^(−pH) to get x = 6.607 × 10<sup>-5</sup> M.</li><li>ICE rows: I (C, 0, 0), C (−x, +x, +x), E (C − x, x, x), in M. The given pH fixes the amount that ionized, x.</li><li>Use Kₐ = x²/(C − x) = 4.30 × 10<sup>-7</sup>. Solve C = x + x²/K = 6.607 × 10<sup>-5</sup> + (6.607 × 10<sup>-5</sup>)²/(4.30 × 10<sup>-7</sup>).</li></ol><p class="answer"><strong>Result</strong> Initial [H₂CO₃] ≈ 0.010 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q79" data-number="79">
+      <h3><a href="#q79" aria-label="Link to exercise 79">#79</a> Hydrolysis of ammonium nitrate</h3>
+      <ul class="prompts"><li>Find the pH of 0.30 M NH₄NO₃.</li></ul>
+      
+      <details><summary>Show worked solution for #79</summary><div class="part"><ol><li>NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺. NH₄NO₃ dissociates, giving 0.30 M NH₄⁺ and spectator NO₃⁻.</li><li>ICE rows for weak species, conjugate and ion: I (0.300, 0, 0), C (−x, +x, +x), E (0.300 − x, x, x), in M.</li><li>Substitute into Kₐ = x²/(0.300 − x) = 5.60 × 10<sup>-10</sup>. Rearranging gives x² + (5.60 × 10<sup>-10</sup>)x − (5.60 × 10<sup>-10</sup>)(0.300) = 0. Take the positive root.</li><li>[H₃O⁺] = x = 1.30 × 10<sup>-5</sup> M. The change is 0.00432% of the initial concentration.</li><li>pH = −log(1.30 × 10<sup>-5</sup>) = 4.887.</li></ol><p class="answer"><strong>Result</strong> pH ≈ 4.89.</p></div></details>
+    </article>
+    <article class="exercise" id="q80" data-number="80">
+      <h3><a href="#q80" aria-label="Link to exercise 80">#80</a> Calculating the Kₐ of HOBr</h3>
+      <ul class="prompts"><li>A 0.100 M HOBr solution has pH 5.343. Find Kₐ.</li></ul>
+      
+      <details><summary>Show worked solution for #80</summary><div class="part"><ol><li>HOBr + H₂O ⇌ OBr⁻ + H₃O⁺. Convert pH 5.343 to hydronium with 10^(−pH).</li><li>[H₃O⁺] = x = 4.5394 × 10<sup>-6</sup> M. The ICE rows are I (0.100, 0, 0), C (−x, +x, +x), and E (0.100 − x, x, x), in M.</li><li>Keep the exact denominator. Kₐ = x²/(C − x) = (4.5394 × 10<sup>-6</sup>)²/(0.100 − 4.5394 × 10<sup>-6</sup>).</li></ol><p class="answer"><strong>Result</strong> Kₐ of the original solute = 2.06 × 10<sup>-10</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q81" data-number="81">
+      <h3><a href="#q81" aria-label="Link to exercise 81">#81</a> Hydrolysis of hexaaquairon(III)</h3>
+      <ul class="prompts"><li>Calculate the pH of 3.0 M Fe(H₂O)₆Cl₃ using the concentration model.</li></ul>
+      
+      <details><summary>Show worked solution for #81</summary><div class="part"><ol><li>Fe(H₂O)₆³⁺ + H₂O ⇌ Fe(H₂O)₅(OH)²⁺ + H₃O⁺. The chloride ions are spectators. The textbook rounds using the small-x estimate; the calculation below keeps the denominator. Activities matter in a real solution this concentrated.</li><li>ICE rows for weak species, conjugate and ion: I (3.00, 0, 0), C (−x, +x, +x), E (3.00 − x, x, x), in M.</li><li>Substitute into Kₐ = x²/(3.00 − x) = 0.00600. Rearranging gives x² + (0.00600)x − (0.00600)(3.00) = 0. Take the positive root.</li><li>[H₃O⁺] = x = 0.131 M. The change is 4.37% of the initial concentration.</li><li>pH = −log(0.131) = 0.882.</li></ol><p class="answer"><strong>Result</strong> pH ≈ 0.88.</p></div></details>
+    </article>
+    <article class="exercise" id="q82" data-number="82">
+      <h3><a href="#q82" aria-label="Link to exercise 82">#82</a> Why the weak-acid method fails for HBr</h3>
+      <ul class="prompts"><li>A 0.010 M HBr solution has pH 2.00. Can the weak-acid ICE calculation give Kₐ for HBr?</li></ul>
+      
+      <details><summary>Show worked solution for #82</summary><div class="part"><ol><li>The measured hydronium is 10^(-2.00) = 0.010 M. HBr + H₂O → H₃O⁺ + Br⁻ is effectively complete in the Chem 12 model.</li><li>The weak-acid expression would be Kₐ = (0.010)²/(0.010 − 0.010), which divides by zero at the given precision.</li></ol><p class="answer"><strong>Result</strong> The reported data do not give a finite Kₐ in this model. Treat HBr as a strong acid.</p></div></details>
+    </article>
+    <article class="exercise" id="q83" data-number="83">
+      <h3><a href="#q83" aria-label="Link to exercise 83">#83</a> Mass of acetic acid for a target pH</h3>
+      <ul class="prompts"><li>Find the mass of CH₃COOH needed to prepare 100 mL of solution at pH 3.00.</li></ul>
+      
+      <details><summary>Show worked solution for #83</summary><div class="part"><ol><li>CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺. The target pH gives x = [H₃O⁺] = 10^(-3.00) = 0.0010 M.</li><li>At equilibrium: [acid] = C − x; [acetate] = [H₃O⁺] = x. Set Kₐ = x²/(C − x) = 1.8 × 10<sup>-5</sup>.</li><li>Solve C = x + x²/Kₐ = 0.0010 + (0.0010)²/(1.8 × 10<sup>-5</sup>) ≈ 0.0566 M.</li></ol><p class="answer"><strong>Result</strong> Multiply by 0.100 L and by 60.05 g/mol. The required mass is about 0.34 g.</p></div></details>
+    </article>
+    <article class="exercise" id="q84" data-number="84">
+      <h3><a href="#q84" aria-label="Link to exercise 84">#84</a> Sulfite concentration for a target pH</h3>
+      <ul class="prompts"><li>What initial SO₃²⁻ concentration gives pH 9.69?</li></ul>
+      
+      <details><summary>Show worked solution for #84</summary><div class="part"><ol><li>SO₃²⁻ + H₂O ⇌ HSO₃⁻ + OH⁻. pOH = 14.00 − 9.69 = 4.310. Use [OH⁻] = 10^(−pOH) to get x = 4.898 × 10<sup>-5</sup> M.</li><li>ICE rows: I (C, 0, 0), C (−x, +x, +x), E (C − x, x, x), in M. The given pH fixes the amount that ionized, x.</li><li>Use Kᵦ = x²/(C − x) = 1.00 × 10<sup>-7</sup>. Solve C = x + x²/K = 4.898 × 10<sup>-5</sup> + (4.898 × 10<sup>-5</sup>)²/(1.00 × 10<sup>-7</sup>).</li></ol><p class="answer"><strong>Result</strong> Initial [SO₃²⁻] ≈ 0.024 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q85" data-number="85">
+      <h3><a href="#q85" aria-label="Link to exercise 85">#85</a> All four quantities for ammonia</h3>
+      <ul class="prompts"><li>Calculate [H₃O⁺], [OH⁻], pH and pOH for 0.20 M NH₃.</li></ul>
+      
+      <details><summary>Show worked solution for #85</summary><div class="part"><ol><li>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. Kᵦ comes from K𝑤/Kₐ(NH₄⁺).</li><li>ICE rows for weak species, conjugate and ion: I (0.200, 0, 0), C (−x, +x, +x), E (0.200 − x, x, x), in M.</li><li>Substitute into Kᵦ = x²/(0.200 − x) = 1.79 × 10<sup>-5</sup>. Rearranging gives x² + (1.79 × 10<sup>-5</sup>)x − (1.79 × 10<sup>-5</sup>)(0.200) = 0. Take the positive root.</li><li>[OH⁻] = x = 0.00188 M. The change is 0.94% of the initial concentration.</li><li>[H₃O⁺] = K𝑤/[OH⁻] = 5.32 × 10<sup>-12</sup> M. Take negative logarithms to get the p-values.</li></ol><p class="answer"><strong>Result</strong> [H₃O⁺] = 5.32 × 10<sup>-12</sup> M, [OH⁻] = 0.00188 M, pH = 11.27, and pOH = 2.73.</p></div></details>
+    </article>
+    <article class="exercise" id="q86" data-number="86">
+      <h3><a href="#q86" aria-label="Link to exercise 86">#86</a> Hydrazine concentration from pH</h3>
+      <ul class="prompts"><li>For N₂H₄, Kᵦ = 1.7 × 10<sup>-6</sup>. What initial hydrazine concentration gives pH 10.50?</li></ul>
+      
+      <details><summary>Show worked solution for #86</summary><div class="part"><ol><li>N₂H₄ + H₂O ⇌ N₂H₅⁺ + OH⁻. pOH = 14.00 − 10.5 = 3.500. Use [OH⁻] = 10^(−pOH) to get x = 3.162 × 10<sup>-4</sup> M.</li><li>ICE rows: I (C, 0, 0), C (−x, +x, +x), E (C − x, x, x), in M. The given pH fixes the amount that ionized, x.</li><li>Use Kᵦ = x²/(C − x) = 1.70 × 10<sup>-6</sup>. Solve C = x + x²/K = 3.162 × 10<sup>-4</sup> + (3.162 × 10<sup>-4</sup>)²/(1.70 × 10<sup>-6</sup>).</li></ol><p class="answer"><strong>Result</strong> Initial [N₂H₄] ≈ 0.059 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q87" data-number="87">
+      <h3><a href="#q87" aria-label="Link to exercise 87">#87</a> Calculating the Kᵦ of telluride</h3>
+      <ul class="prompts"><li>A 0.750 M Te²⁻ solution has pH 12.438. Find Kᵦ.</li></ul>
+      
+      <details><summary>Show worked solution for #87</summary><div class="part"><ol><li>Te²⁻ + H₂O ⇌ HTe⁻ + OH⁻. Convert pH 12.438 to pOH 1.562, then raise 10 to −pOH.</li><li>[OH⁻] = x = 0.027416 M. The ICE rows are I (0.750, 0, 0), C (−x, +x, +x), and E (0.750 − x, x, x), in M.</li><li>Keep the exact denominator. Kᵦ = x²/(C − x) = (0.027416)²/(0.750 − 0.027416).</li></ol><p class="answer"><strong>Result</strong> Kᵦ of the original solute = 0.00104.</p></div></details>
+    </article>
+    <article class="exercise" id="q88" data-number="88">
+      <h3><a href="#q88" aria-label="Link to exercise 88">#88</a> pH from cyanide hydrolysis</h3>
+      <ul class="prompts"><li>Find the pH of 0.50 M NaCN.</li></ul>
+      
+      <details><summary>Show worked solution for #88</summary><div class="part"><ol><li>CN⁻ + H₂O ⇌ HCN + OH⁻. Na⁺ is a spectator. Use Kᵦ(CN⁻) = K𝑤/Kₐ(HCN).</li><li>ICE rows for weak species, conjugate and ion: I (0.500, 0, 0), C (−x, +x, +x), E (0.500 − x, x, x), in M.</li><li>Substitute into Kᵦ = x²/(0.500 − x) = 2.04 × 10<sup>-5</sup>. Rearranging gives x² + (2.04 × 10<sup>-5</sup>)x − (2.04 × 10<sup>-5</sup>)(0.500) = 0. Take the positive root.</li><li>[OH⁻] = x = 0.00318 M. The change is 0.637% of the initial concentration.</li><li>pOH = −log(0.00318) = 2.497. Subtract pOH from 14.00 to get pH.</li></ol><p class="answer"><strong>Result</strong> pH ≈ 11.50.</p></div></details>
+    </article>
+    <article class="exercise" id="q89" data-number="89">
+      <h3><a href="#q89" aria-label="Link to exercise 89">#89</a> Finding the Kₐ of protonated hydroxylamine</h3>
+      <ul class="prompts"><li>The pH of 0.600 M NH₂OH is 9.904. Calculate Kₐ for NH₃OH⁺.</li></ul>
+      
+      <details><summary>Show worked solution for #89</summary><div class="part"><ol><li>NH₂OH + H₂O ⇌ NH₃OH⁺ + OH⁻. Convert pH 9.904 to pOH 4.096, then raise 10 to −pOH.</li><li>[OH⁻] = x = 8.0168 × 10<sup>-5</sup> M. The ICE rows are I (0.600, 0, 0), C (−x, +x, +x), and E (0.600 − x, x, x), in M.</li><li>Keep the exact denominator. Kᵦ = x²/(C − x) = (8.0168 × 10<sup>-5</sup>)²/(0.600 − 8.0168 × 10<sup>-5</sup>).</li><li>Kᵦ of the original solute = 1.07 × 10<sup>-8</sup>.</li></ol><p class="answer"><strong>Result</strong> For the conjugate acid, Kₐ = K𝑤/Kᵦ = (1.00 × 10<sup>-14</sup>)/(1.07 × 10<sup>-8</sup>) ≈ 9.33 × 10<sup>-7</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q90" data-number="90">
+      <h3><a href="#q90" aria-label="Link to exercise 90">#90</a> pH from phenate hydrolysis</h3>
+      <ul class="prompts"><li>Find the pH of 0.80 M sodium phenate, NaC₆H₅O.</li></ul>
+      
+      <details><summary>Show worked solution for #90</summary><div class="part"><ol><li>C₆H₅O⁻ + H₂O ⇌ C₆H₅OH + OH⁻. Na⁺ is a spectator. Obtain the base constant from the conjugate acid phenol.</li><li>ICE rows for weak species, conjugate and ion: I (0.800, 0, 0), C (−x, +x, +x), E (0.800 − x, x, x), in M.</li><li>Substitute into Kᵦ = x²/(0.800 − x) = 7.69 × 10<sup>-5</sup>. Rearranging gives x² + (7.69 × 10<sup>-5</sup>)x − (7.69 × 10<sup>-5</sup>)(0.800) = 0. Take the positive root.</li><li>[OH⁻] = x = 0.00781 M. The change is 0.976% of the initial concentration.</li><li>pOH = −log(0.00781) = 2.108. Subtract pOH from 14.00 to get pH.</li></ol><p class="answer"><strong>Result</strong> pH ≈ 11.89.</p></div></details>
+    </article>
+    <article class="exercise" id="q91" data-number="91">
+      <h3><a href="#q91" aria-label="Link to exercise 91">#91</a> Using percent ionization to find concentration</h3>
+      <ul class="prompts"><li>Ammonia is 1.30% ionized. Find its initial concentration and equilibrium [OH⁻].</li></ul>
+      
+      <details><summary>Show worked solution for #91</summary><div class="part"><ol><li>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. If C is initial [NH₃], then x = 0.0130C and equilibrium [NH₃] = 0.9870C.</li><li>Substitute into Kᵦ = x²/(C − x) = (0.0130C)²/(0.9870C). Use Kᵦ = (1.00 × 10<sup>-14</sup>)/(5.6 × 10<sup>-10</sup>) = 1.79 × 10<sup>-5</sup>.</li><li>Solve C = (1.79 × 10<sup>-5</sup>)(0.9870)/(0.0130)² ≈ 0.104 M. Now [OH⁻] = 0.0130C.</li></ol><p class="answer"><strong>Result</strong> Initial [NH₃] ≈ 0.10 M. Equilibrium [OH⁻] ≈ 1.4 × 10<sup>-3</sup> M.</p></div></details>
+    </article>
+    <article class="exercise" id="q92" data-number="92">
+      <h3><a href="#q92" aria-label="Link to exercise 92">#92</a> Calcium fluoride solubility and pH</h3>
+      <ul class="prompts"><li>Estimate the pH of saturated CaF₂. Use Kₛₚ = 1.46 × 10<sup>-10</sup>.</li></ul>
+      
+      <details><summary>Show worked solution for #92</summary><div class="part"><ol><li>CaF₂(s) ⇌ Ca²⁺ + 2 F⁻. With molar solubility s, Kₛₚ ≈ s(2s)² = 4s³. Solve s = 3.317 × 10<sup>-4</sup> M and total fluoride ≈ 6.634 × 10<sup>-4</sup> M.</li><li>F⁻ + H₂O ⇌ HF + OH⁻. Kᵦ = K𝑤/Kₐ(HF) = (1.00 × 10<sup>-14</sup>)/(3.5 × 10<sup>-4</sup>) = 2.86 × 10<sup>-11</sup>.</li><li>In the textbook ICE setup, initial F⁻ is 6.634 × 10<sup>-4</sup> M with zero initial product concentrations. Then 2.86 × 10<sup>-11</sup> ≈ x²/(6.634 × 10<sup>-4</sup>), so x ≈ 1.38 × 10<sup>-7</sup> M.</li><li>This is near the water baseline. Including water autoionization gives [OH⁻] ≈ √(K𝑤 + Kᵦ[F⁻]) ≈ 1.70 × 10<sup>-7</sup> M, because [HF] ≈ [OH⁻] − K𝑤/[OH⁻].</li></ol><p class="answer"><strong>Result</strong> The textbook approximation gives pH ≈ 7.14. Including water gives pH ≈ 7.23.</p></div></details>
+    </article>
+    <article class="exercise" id="q93" data-number="93">
+      <h3><a href="#q93" aria-label="Link to exercise 93">#93</a> Recovering Kₛₚ from the pH of saturated sodium oxalate</h3>
+      <ul class="prompts"><li>Saturated Na₂C₂O₄ gives pH 8.82. Calculate its Kₛₚ.</li></ul>
+      
+      <details><summary>Show worked solution for #93</summary><div class="part"><ol><li>The solution is basic. pOH = 14.00 − 8.82 = 5.18, so [OH⁻] = 10^(-5.18) = 6.61 × 10<sup>-6</sup> M.</li><li>Use C₂O₄²⁻ + H₂O ⇌ HC₂O₄⁻ + OH⁻. For the base constant use (1.00 × 10<sup>-14</sup>)/(6.4 × 10<sup>-5</sup>) = 1.56 × 10<sup>-10</sup>.</li><li>The hydrolysis ICE values are approximately s − x, x and x at equilibrium. Solve s = x + x²/Kᵦ ≈ 0.279 M from x = 6.61 × 10<sup>-6</sup> M.</li><li>For dissolution, Na₂C₂O₄(s) ⇌ 2 Na⁺ + C₂O₄²⁻. Then [Na⁺] = 2s ≈ 0.559 M and free [C₂O₄²⁻] ≈ s.</li></ol><p class="answer"><strong>Result</strong> Kₛₚ ≈ (0.559)²(0.279) = 0.087.</p></div></details>
+    </article>
+  </section>
+  <section class="exercise-group" id="titration" aria-labelledby="titration-title">
+    <h2 id="titration-title">Titration calculations</h2>
+    <p class="pages">Hebden pp. 158</p>
+    <article class="exercise" id="q94" data-number="94">
+      <h3><a href="#q94" aria-label="Link to exercise 94">#94</a> Standard HCl against NaOH</h3>
+      <ul class="prompts"><li>A 25.0 mL NaOH sample takes 15.3 mL of 0.125 M HCl to reach equivalence. Find the NaOH concentration.</li></ul>
+      
+      <details><summary>Show worked solution for #94</summary><div class="part"><ol><li>Balance HCl + NaOH → NaCl + H₂O. The coefficients show one mole of acid per mole of base.</li><li>n(HCl) = (0.125 mol/L)(0.0153 L) = 0.0019125 mol, so the sample originally contained 0.0019125 mol NaOH.</li></ol><p class="answer"><strong>Result</strong> [NaOH] = 0.0019125 mol / 0.0250 L = 0.0765 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q95" data-number="95">
+      <h3><a href="#q95" aria-label="Link to exercise 95">#95</a> Diprotic acid titrated with KOH</h3>
+      <ul class="prompts"><li>A 25.0 mL H₂SO₄ sample takes 28.2 mL of 0.0635 M KOH for complete neutralization. Find [H₂SO₄].</li></ul>
+      
+      <details><summary>Show worked solution for #95</summary><div class="part"><ol><li>H₂SO₄ + 2 KOH → K₂SO₄ + 2 H₂O. The acid amount is half the KOH amount.</li><li>n(KOH) = (0.0635)(0.0282) = 0.0017907 mol. Divide by 2 to get 0.00089535 mol H₂SO₄.</li></ol><p class="answer"><strong>Result</strong> [H₂SO₄] = 0.00089535 mol / 0.0250 L = 0.0358 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q96" data-number="96">
+      <h3><a href="#q96" aria-label="Link to exercise 96">#96</a> Titrating ammonia with hydrochloric acid</h3>
+      <ul class="prompts"><li>What volume of 0.0350 M NH₃ just neutralizes 50.0 mL of 0.0275 M HCl?</li></ul>
+      
+      <details><summary>Show worked solution for #96</summary><div class="part"><ol><li>NH₃ accepts one H⁺, so NH₃ + HCl → NH₄Cl. Use a 1:1 mole ratio even though ammonia is a weak base.</li><li>n(HCl) = (0.0275)(0.0500) = 0.001375 mol. This is the required NH₃ amount.</li></ol><p class="answer"><strong>Result</strong> V(NH₃) = 0.001375 mol / 0.0350 mol/L = 0.03929 L = 39.3 mL.</p></div></details>
+    </article>
+    <article class="exercise" id="q97" data-number="97">
+      <h3><a href="#q97" aria-label="Link to exercise 97">#97</a> Finding the titrant volume for sulfuric acid</h3>
+      <ul class="prompts"><li>How much 0.230 M NaOH is needed to fully neutralize 25.0 mL of 0.175 M H₂SO₄?</li></ul>
+      
+      <details><summary>Show worked solution for #97</summary><div class="part"><ol><li>H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O. Full neutralization takes two base moles per acid mole.</li><li>n(H₂SO₄) = (0.0250)(0.175) = 0.004375 mol. Therefore n(NaOH) = 2 × 0.004375 = 0.008750 mol.</li></ol><p class="answer"><strong>Result</strong> V(NaOH) = 0.008750 mol / 0.230 mol/L = 0.03804 L = 38.0 mL.</p></div></details>
+    </article>
+  </section>
+  <section class="exercise-group" id="indicators" aria-labelledby="indicators-title">
+    <h2 id="indicators-title">Indicators and primary standards</h2>
+    <p class="pages">Hebden pp. 162–165</p>
+    <article class="exercise" id="q108" data-number="108">
+      <h3><a href="#q108" aria-label="Link to exercise 108">#108</a> Litmus in a basic solution</h3>
+      <ul class="prompts"><li>Litmus is red in an acidic solution and blue in a basic one. What colour will it have in a basic solution?</li></ul>
+      
+      <details><summary>Show worked solution for #108</summary><div class="part"><ol><li>For HIn ⇌ H⁺ + In⁻, a base removes H⁺. That shifts the indicator equilibrium toward In⁻.</li></ol><p class="answer"><strong>Result</strong> Litmus appears blue.</p></div></details>
+    </article>
+    <article class="exercise" id="q109" data-number="109">
+      <h3><a href="#q109" aria-label="Link to exercise 109">#109</a> Bromocresol purple in hydrochloric acid</h3>
+      <ul class="prompts"><li>Bromocresol purple is yellow on the acid side and purple on the base side, with its midpoint around pH 6.8. Predict its colour in 0.010 M HCl.</li></ul>
+      
+      <details><summary>Show worked solution for #109</summary><div class="part"><ol><li>HCl is a strong monoprotic acid, so [H₃O⁺] ≈ 0.010 M and pH = −log(0.010) = 2.00.</li><li>That pH is below the indicator’s transition, so its protonated form dominates.</li></ol><p class="answer"><strong>Result</strong> The solution appears yellow.</p></div></details>
+    </article>
+    <article class="exercise" id="q110" data-number="110">
+      <h3><a href="#q110" aria-label="Link to exercise 110">#110</a> Estimating Kₐ for Clayton Yellow</h3>
+      <ul class="prompts"><li>Clayton Yellow changes from yellow to amber around pH 12.7. Estimate its Kₐ.</li></ul>
+      
+      <details><summary>Show worked solution for #110</summary><div class="part"><ol><li>At the midpoint, [HIn] = [In⁻]. In Kₐ = [H₃O⁺][In⁻]/[HIn], the indicator ratio cancels.</li></ol><p class="answer"><strong>Result</strong> Kₐ ≈ [H₃O⁺] = 10^(-12.7) ≈ 2 × 10<sup>-13</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q111" data-number="111">
+      <h3><a href="#q111" aria-label="Link to exercise 111">#111</a> Estimating Kₐ for 2,4-dinitrophenol</h3>
+      <ul class="prompts"><li>Estimate Kₐ for the indicator 2,4-dinitrophenol if it is halfway through its colour change at pH 3.4.</li></ul>
+      
+      <details><summary>Show worked solution for #111</summary><div class="part"><ol><li>Halfway means the acid and base forms have equal concentrations, so pH = pKₐ.</li></ol><p class="answer"><strong>Result</strong> Kₐ ≈ 10^(-3.4) = 4 × 10<sup>-4</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q112" data-number="112">
+      <h3><a href="#q112" aria-label="Link to exercise 112">#112</a> Comparing the two indicator forms</h3>
+      <ul class="prompts"><li>For HIn ⇌ H⁺ + In⁻ with Kₐ = 1 × 10<sup>-5</sup>, compare [HIn] and [In⁻] at pH 8.</li></ul>
+      
+      <details><summary>Show worked solution for #112</summary><div class="part"><ol><li>The pH gives [H₃O⁺] = 1 × 10<sup>-8</sup> M. Rearrange Kₐ = [H₃O⁺][In⁻]/[HIn] to [In⁻]/[HIn] = Kₐ/[H₃O⁺].</li><li>The ratio is (1 × 10<sup>-5</sup>)/(1 × 10<sup>-8</sup>) = 1000.</li></ol><p class="answer"><strong>Result</strong> The conjugate base dominates. [HIn] &lt; [In⁻].</p></div></details>
+    </article>
+    <article class="exercise" id="q113" data-number="113">
+      <h3><a href="#q113" aria-label="Link to exercise 113">#113</a> Two colour changes in a single indicator</h3>
+      <ul class="prompts"><li>An indicator has colour-change midpoints at pH 6.4 and 11.7. What do the two changes suggest about the acidic groups and their Kₐ values?</li></ul>
+      
+      <details><summary>Show worked solution for #113</summary><div class="part"><ol><li>A distinct transition signals another ionization step with its own equilibrium. At each midpoint, pH is approximately the pKₐ for that step.</li><li>Compute 10^(-6.4) ≈ 4 × 10<sup>-7</sup> and 10^(-11.7) ≈ 2 × 10<sup>-12</sup>. The group that responds at the lower pH has the larger Kₐ.</li></ol><p class="answer"><strong>Result</strong> The two transitions indicate two acidic groups, with Kₐ values about 4 × 10<sup>-7</sup> and 2 × 10<sup>-12</sup>.</p></div></details>
+    </article>
+    <article class="exercise" id="q114" data-number="114">
+      <h3><a href="#q114" aria-label="Link to exercise 114">#114</a> Ethyl red in water</h3>
+      <ul class="prompts"><li>The indicator HEth has Kₐ = 1 × 10<sup>-5</sup>. Its acid form is colourless and Eth⁻ is red. What colour would it have in pure water at 25 °C?</li></ul>
+      
+      <details><summary>Show worked solution for #114</summary><div class="part"><ol><li>The midpoint is pKₐ = 5. Water at 25 °C has pH 7. The ratio [Eth⁻]/[HEth] ≈ 10^(7−5) = 100.</li></ol><p class="answer"><strong>Result</strong> Eth⁻ predominates, so the indicator is red.</p></div></details>
+    </article>
+    <article class="exercise" id="q115" data-number="115">
+      <h3><a href="#q115" aria-label="Link to exercise 115">#115</a> Mixing indicator colours at pH 6</h3>
+      <ul class="prompts"><li>What colour would you observe at pH 6 with ethyl orange (red to yellow around pH 4.1) and bromothymol blue (yellow to blue around pH 6.8)?</li></ul>
+      
+      <details><summary>Show worked solution for #115</summary><div class="part"><ol><li>pH 6 is above ethyl orange’s transition midpoint, so ethyl orange is yellow. It lies on the acid side of the given bromothymol-blue transition, so that indicator is yellow in the textbook model.</li></ol><p class="answer"><strong>Result</strong> Both contributions are yellow. The mixture is yellow.</p></div></details>
+    </article>
+    <article class="exercise" id="q116" data-number="116">
+      <h3><a href="#q116" aria-label="Link to exercise 116">#116</a> Mixing indicator colours in a base</h3>
+      <ul class="prompts"><li>Add thymol blue and alizarin yellow to a solution with [OH⁻] = 1.0 × 10<sup>-4</sup> M. Predict the resulting colour.</li></ul>
+      
+      <details><summary>Show worked solution for #116</summary><div class="part"><ol><li>pOH = −log(1.0 × 10<sup>-4</sup>) = 4.00, so pH = 10.00.</li><li>At pH 10, thymol blue is on the blue side of its second transition. Alizarin yellow is still on the yellow side of its transition.</li></ol><p class="answer"><strong>Result</strong> Blue plus yellow gives green.</p></div></details>
+    </article>
+    <article class="exercise" id="q117" data-number="117">
+      <h3><a href="#q117" aria-label="Link to exercise 117">#117</a> Combining indicator bounds</h3>
+      <ul class="prompts"><li>A sample gives yellow with methyl orange, bromothymol blue and thymol blue. Use the indicator ranges to bracket its pH.</li></ul>
+      
+      <details><summary>Show worked solution for #117</summary><div class="part"><ol><li>Yellow methyl orange puts pH at or above about 4.4. Yellow bromothymol blue puts pH at or below about 6.0 in the workbook table.</li><li>Yellow thymol blue includes this whole interval. Take the intersection of all three constraints.</li></ol><p class="answer"><strong>Result</strong> The pH is about 4.4–6.0.</p></div></details>
+    </article>
+    <article class="exercise" id="q118" data-number="118">
+      <h3><a href="#q118" aria-label="Link to exercise 118">#118</a> Narrowing an unknown pH</h3>
+      <ul class="prompts"><li>Methyl red gives yellow, phenol red gives red and phenolphthalein stays colourless. Estimate the sample’s pH range.</li></ul>
+      
+      <details><summary>Show worked solution for #118</summary><div class="part"><ol><li>Using the workbook ranges, yellow methyl red puts pH around 6.0 or higher. Red phenol red raises the lower limit to about 8.0.</li><li>Colourless phenolphthalein puts the upper limit near 8.2.</li></ol><p class="answer"><strong>Result</strong> Intersect the bounds to get about pH 8.0–8.2.</p></div></details>
+    </article>
+    <article class="exercise" id="q119" data-number="119">
+      <h3><a href="#q119" aria-label="Link to exercise 119">#119</a> Distinguishing acid/base type and strength</h3>
+      <ul class="prompts"><li>How could you identify an unknown 0.10 M solution as a strong acid, weak acid, strong base or weak base?</li></ul>
+      
+      <details><summary>Show worked solution for #119</summary><div class="part"><ol><li>Use a pH meter, or use litmus first to determine acid versus base. At 25 °C, pH below 7 is acidic and above 7 is basic.</li><li>For a strong monoprotic acid, 0.10 M gives pH ≈ 1. A weak acid at that same concentration produces less hydronium, so its pH is higher.</li><li>For a strong base supplying one OH⁻ per formula unit, 0.10 M gives pOH ≈ 1 and pH ≈ 13. A weak base gives less hydroxide and therefore a lower pH.</li></ol><p class="answer"><strong>Result</strong> Compare the measured value to these benchmarks. If the formulas supply a different number of ions per mole, adjust the benchmark for that stoichiometry.</p></div></details>
+    </article>
+    <article class="exercise" id="q120" data-number="120">
+      <h3><a href="#q120" aria-label="Link to exercise 120">#120</a> Using indicators to identify four phosphate solutions</h3>
+      <ul class="prompts"><li>Match four unknowns to H₃PO₄, NaH₂PO₄, Na₂HPO₄ and Na₃PO₄. The bottles give these clues: 1 is strongly basic (litmus basic and alizarin yellow on its high-pH side); 2 is acidic with yellow methyl orange; 3 is acidic with red methyl orange; 4 is basic with alizarin yellow on its low-pH side.</li></ul>
+      
+      <details><summary>Show worked solution for #120</summary><div class="part"><ol><li>H₃PO₄ is the strongest acid in the set. H₂PO₄⁻ is amphiprotic, with Kₐ ≈ 6.2 × 10<sup>-8</sup> larger than its Kᵦ ≈ 1.3 × 10<sup>-12</sup>, so it is mildly acidic.</li><li>HPO₄²⁻ is amphiprotic in the other direction. Its Kᵦ ≈ 1.6 × 10<sup>-7</sup> exceeds Kₐ ≈ 2.2 × 10<sup>-13</sup>, so it is mildly basic. PO₄³⁻ has Kᵦ ≈ 4.5 × 10<sup>-2</sup>, so it is the most basic.</li><li>Among the acidic bottles, red methyl orange identifies the lower pH. Among the basic ones, the higher-pH alizarin result identifies the stronger base.</li></ol><p class="answer"><strong>Result</strong> Bottle 1: Na₃PO₄. Bottle 2: NaH₂PO₄. Bottle 3: H₃PO₄. Bottle 4: Na₂HPO₄.</p></div></details>
+    </article>
+    <article class="exercise" id="q121" data-number="121">
+      <h3><a href="#q121" aria-label="Link to exercise 121">#121</a> Choosing a primary standard</h3>
+      <ul class="prompts"><li>Ba(OH)₂·8H₂O reacts with carbon dioxide in air. Would it be a suitable primary standard for making an aqueous base standard?</li></ul>
+      
+      <details><summary>Show worked solution for #121</summary><div class="part"><ol><li>A primary standard must have a known composition that remains stable while weighed. Carbon dioxide can turn part of a barium hydroxide sample into carbonate, so weighed mass no longer gives a reliable amount of hydroxide.</li><li>Its limited solubility also makes it a poor choice when preparing a precisely known solution over a useful concentration range.</li></ol><p class="answer"><strong>Result</strong> Choose a different substance for the primary standard.</p></div></details>
+    </article>
+    <article class="exercise" id="q122" data-number="122">
+      <h3><a href="#q122" aria-label="Link to exercise 122">#122</a> Following the standardization chain</h3>
+      <ul class="prompts"><li><b>(a) </b>High-purity borax is weighed and dissolved. It is used to determine that an HCl solution is 0.1012 M, then the HCl is used to analyze several NaOH solutions. Which substances serve as standards?</li><li><b>(b) </b>Which substance is the primary standard?</li></ul>
+      
+      <details><summary>Show worked solution for #122</summary><div class="part"><h4>Part (a)</h4><ol><li>The prepared borax has a known concentration from weighing and dilution. The acid becomes a solution of known concentration after titration against it. The NaOH samples are the unknowns being analyzed.</li></ol><p class="answer"><strong>Result</strong> The borax solution and the standardized HCl solution serve as standards.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Trace the chain back to the solid whose known mass and purity established the first concentration. The measured HCl concentration was derived from it.</li></ol><p class="answer"><strong>Result</strong> The high-purity borax is the primary standard.</p></div></details>
+    </article>
+    <article class="exercise" id="q123" data-number="123">
+      <h3><a href="#q123" aria-label="Link to exercise 123">#123</a> Standardizing an HCl solution</h3>
+      <ul class="prompts"><li>Design a titration to find an unknown HCl concentration. Choose a primary standard and indicator, and list the needed measurements and calculations.</li></ul>
+      
+      <details><summary>Show worked solution for #123</summary><div class="part"><ol><li>Weigh pure, dry Na₂CO₃. Dissolve and dilute it to a measured volume. Calculate C(Na₂CO₃) = mass ÷ molar mass ÷ solution volume.</li><li>Pipette a known amount of one solution and use a burette for the other. Use methyl orange for the full carbonate neutralization and repeat to obtain concordant titres.</li><li>Use Na₂CO₃ + 2 HCl → 2 NaCl + H₂O + CO₂. With the measured volumes, n(Na₂CO₃) = C(Na₂CO₃)V(Na₂CO₃), and n(HCl) = 2n(Na₂CO₃).</li></ol><p class="answer"><strong>Result</strong> Record the carbonate mass, the dilution volume and the volume of each solution used at equivalence. Calculate C(HCl) = 2C(Na₂CO₃)V(Na₂CO₃)/V(HCl).</p></div></details>
+    </article>
+  </section>
+  <section class="exercise-group" id="curves" aria-labelledby="curves-title">
+    <h2 id="curves-title">Titration curves and half-equivalence</h2>
+    <p class="pages">Hebden pp. 167 and 176</p>
+    <article class="exercise" id="q124" data-number="124">
+      <h3><a href="#q124" aria-label="Link to exercise 124">#124</a> Strong-acid titration curve and indicator</h3>
+      <ul class="prompts"><li><b>(a) </b>Using the HCl/NaOH titration data on p. 167, plot pH against the volume of added NaOH.</li><li><b>(b) </b>Read the volume at equivalence from the plot.</li><li><b>(c) </b>Estimate the pH interval across the sharpest change.</li><li><b>(d) </b>Write the balanced reaction and explain the pH at equivalence.</li><li><b>(e) </b>Why can phenolphthalein still give a good endpoint when the equivalence-point pH is near 7?</li></ul>
+      <p class="source-note">The plot and its conclusions are explained below. The original data table on p. 167 is needed to plot every given point.</p>
+      <details><summary>Show worked solution for #124</summary><div class="part"><h4>Part (a)</h4><ol><li>Place added NaOH volume on the horizontal axis and pH on the vertical axis. Plot the supplied pH values at each measured volume. Include enough points around 1.00 L to show the steep portion.</li><li>Before equivalence there is excess acid. As it is consumed the pH rises slowly, then rises sharply near 1.00 L. After equivalence excess NaOH makes the curve flatten on the basic side.</li></ol><p class="answer"><strong>Result</strong> The finished sketch is a rising S-shaped curve with its steepest section centred near 1.00 L.</p></div><div class="part"><h4>Part (b)</h4><ol><li>Locate the steep portion and take the approximate midpoint of the pH jump. For this strong acid and strong base, the crossing near pH 7 identifies the same region.</li></ol><p class="answer"><strong>Result</strong> Equivalence occurs at about 1.00 L of added NaOH.</p></div><div class="part"><h4>Part (c)</h4><ol><li>Read the y-values at the lower and upper ends of the nearly vertical part rather than the ends of the full curve.</li></ol><p class="answer"><strong>Result</strong> The steep jump covers roughly pH 3 to pH 11.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Neutralization is HCl + NaOH → NaCl + H₂O. With equivalent amounts of acid and base, neither is in excess. Na⁺ and Cl⁻ have negligible hydrolysis in the textbook model.</li></ol><p class="answer"><strong>Result</strong> The solution is approximately neutral, pH 7 at 25 °C.</p></div><div class="part"><h4>Part (e)</h4><ol><li>Place the indicator’s colour-change region near pH 9 on the same curve. It lands in the sharp pH jump, where a large change in pH needs very little extra titrant.</li></ol><p class="answer"><strong>Result</strong> The titre at the visible endpoint differs only slightly from the equivalence titre.</p></div></details>
+    </article>
+    <article class="exercise" id="q125" data-number="125">
+      <h3><a href="#q125" aria-label="Link to exercise 125">#125</a> Predicting equivalence-point pH and choosing indicators</h3>
+      <ul class="prompts"><li><b>(a) </b>For HF titrated with NaOH, predict whether equivalence is acidic, neutral or basic and choose an indicator.</li><li><b>(b) </b>For NH₃ titrated with HI, predict the equivalence-point type and choose an indicator.</li><li><b>(c) </b>For LiOH titrated with HBr, predict the equivalence-point type and choose an indicator.</li><li><b>(d) </b>For benzoic acid, C₆H₅COOH, and Ca(OH)₂, predict the equivalence-point type and choose an indicator.</li><li><b>(e) </b>For NH₃ and CH₃COOH, predict the equivalence-point type and discuss the indicator.</li><li><b>(f) </b>For HNO₃ and KOH, predict the equivalence-point type and choose an indicator.</li></ul>
+      
+      <details><summary>Show worked solution for #125</summary><div class="part"><h4>Part (a)</h4><ol><li>HF + NaOH → NaF + H₂O. At equivalence, Na⁺ is a spectator and F⁻ reacts as F⁻ + H₂O ⇌ HF + OH⁻.</li></ol><p class="answer"><strong>Result</strong> Basic. A transition in the basic portion of the pH jump, such as phenolphthalein, is suitable.</p></div><div class="part"><h4>Part (b)</h4><ol><li>NH₃ + HI → NH₄I. I⁻ is a spectator. NH₄⁺ transfers H⁺ to water to make NH₃ and H₃O⁺.</li></ol><p class="answer"><strong>Result</strong> Acidic. Choose an indicator such as methyl red, which changes in the acidic pH range.</p></div><div class="part"><h4>Part (c)</h4><ol><li>LiOH + HBr → LiBr + H₂O. Neither Li⁺ nor Br⁻ appreciably hydrolyses.</li></ol><p class="answer"><strong>Result</strong> Neutral at 25 °C. Bromothymol blue has a transition near pH 7.</p></div><div class="part"><h4>Part (d)</h4><ol><li>Balance 2 C₆H₅COOH + Ca(OH)₂ → Ca(C₆H₅COO)₂ + 2 H₂O. The benzoate ion can pick up H⁺ from water and release OH⁻.</li></ol><p class="answer"><strong>Result</strong> Basic. The textbook choice is phenolphthalein.</p></div><div class="part"><h4>Part (e)</h4><ol><li>NH₃ + CH₃COOH → NH₄CH₃COO. NH₄⁺ is an acid with Kₐ = 5.6 × 10<sup>-10</sup>. Acetate is a base with Kᵦ = (1.00 × 10<sup>-14</sup>)/(1.8 × 10<sup>-5</sup>) ≈ 5.6 × 10<sup>-10</sup>.</li></ol><p class="answer"><strong>Result</strong> Their opposite hydrolyses nearly balance, giving pH about 7. The workbook choice is bromothymol blue by transition pH. In practice, use a pH meter if the weak/weak curve gives an indistinct visual endpoint.</p></div><div class="part"><h4>Part (f)</h4><ol><li>HNO₃ + KOH → KNO₃ + H₂O. K⁺ and NO₃⁻ are spectators at equivalence.</li></ol><p class="answer"><strong>Result</strong> Neutral at 25 °C. Use an indicator with its transition near pH 7, such as bromothymol blue.</p></div></details>
+    </article>
+    <article class="exercise" id="q126" data-number="126">
+      <h3><a href="#q126" aria-label="Link to exercise 126">#126</a> Propanoic acid titration</h3>
+      <ul class="prompts"><li><b>(a) </b>A 25.0 mL propanoic acid sample is titrated with 0.100 M NaOH. Initial pH is 2.950, equivalence comes at 23.8 mL and pH at 11.9 mL is 4.873. Find Kₐ.</li><li><b>(b) </b><span class="optional">Optional</span> Use the equivalence data to calculate the original acid concentration.</li><li><b>(c) </b><span class="optional">Optional</span> Calculate the original acid concentration using Kₐ and the initial pH.</li></ul>
+      
+      <details><summary>Show worked solution for #126</summary><div class="part"><h4>Part (a)</h4><ol><li>C₂H₅COOH + OH⁻ → C₂H₅COO⁻ + H₂O. At half the equivalence volume, 11.9 mL, half the original acid has become conjugate base.</li><li>At this point the concentrations of HA and A⁻ match. In Kₐ = [H₃O⁺][A⁻]/[HA], the ratio [A⁻]/[HA] is 1, so pKₐ = pH.</li></ol><p class="answer"><strong>Result</strong> Kₐ = 10^(-4.873) ≈ 1.34 × 10<sup>-5</sup>.</p></div><div class="part"><h4>Part (b) · Optional</h4><ol><li>n(NaOH) = (0.100 mol/L)(0.0238 L) = 0.00238 mol. The balanced reaction has a 1:1 ratio, so the sample contained 0.00238 mol acid.</li></ol><p class="answer"><strong>Result</strong> Divide by the original acid volume: C = 0.00238 mol / 0.0250 L = 0.0952 M.</p></div><div class="part"><h4>Part (c) · Optional</h4><ol><li>From pH 2.950, x = [H₃O⁺] = 1.122 × 10<sup>-3</sup> M. For C₂H₅COOH + H₂O ⇌ C₂H₅COO⁻ + H₃O⁺, the ICE equilibrium entries are C − x, x, x.</li><li>Use Kₐ = x²/(C − x) and solve for C = x + x²/Kₐ. With Kₐ ≈ 1.340 × 10<sup>-5</sup>, x²/Kₐ ≈ 0.0940 M.</li></ol><p class="answer"><strong>Result</strong> The full ICE result is about 0.0951 M. The small-x approximation gives 0.0940 M.</p></div></details>
+    </article>
+    <article class="exercise" id="q127" data-number="127">
+      <h3><a href="#q127" aria-label="Link to exercise 127">#127</a> Aniline titration</h3>
+      <ul class="prompts"><li><b>(a) </b>Aniline is titrated with HCl. The initial pH is 8.72, equivalence occurs at 16.32 mL and pH at 8.16 mL is 4.63. Calculate Kᵦ.</li><li><b>(b) </b><span class="optional">Optional</span> Use the initial pH and your Kᵦ to estimate the original aniline concentration.</li></ul>
+      
+      <details><summary>Show worked solution for #127</summary><div class="part"><h4>Part (a)</h4><ol><li>Aniline, C₆H₅NH₂, accepts H⁺ to give C₆H₅NH₃⁺. At 8.16 mL half of it has been protonated, so the free base and conjugate acid are present in equal amounts.</li><li>In Kᵦ = [BH⁺][OH⁻]/[B], the ratio [BH⁺]/[B] becomes 1. Thus pKᵦ = pOH = 14.00 − 4.63 = 9.37.</li></ol><p class="answer"><strong>Result</strong> Kᵦ = 10^(-9.37) ≈ 4.3 × 10<sup>-10</sup>.</p></div><div class="part"><h4>Part (b) · Optional</h4><ol><li>Initially pOH = 14.00 − 8.72 = 5.28, so x = [OH⁻] = 10^(-5.28) = 5.25 × 10<sup>-6</sup> M.</li><li>For B + H₂O ⇌ BH⁺ + OH⁻, the ICE equilibrium row is C − x, x, x. Then Kᵦ = x²/(C − x), or C = x + x²/Kᵦ.</li></ol><p class="answer"><strong>Result</strong> C ≈ 5.25 × 10<sup>-6</sup> + (5.25 × 10<sup>-6</sup>)²/(4.27 × 10<sup>-10</sup>) ≈ 0.065 M.</p></div></details>
+    </article>
+  </section>
+  <section aria-labelledby="sources"><h2 id="sources">References</h2>
+    <p class="source-list">Assignment numbers follow the Unit 4 class handouts. Calculations use K𝑤 = 1.00 × 10<sup>−14</sup> at 25 °C unless the question specifies another temperature. Values are rounded near the end.</p>
+    <p class="source-list">Checked against <a href="https://westerncampus.ca/wp-content/uploads/2025/04/Hebden-Chemistry-12-Preview-Package.pdf">Hebden: Chemistry 12, publisher’s preview</a>, the <a href="https://www.scribd.com/document/750050472/Acid-and-Base-Reading">Unit IV reading</a>, the <a href="https://www.scribd.com/document/750050614/Acid-and-Base-Answers">Unit IV answer key</a> and supplied exercise photos.</p>
+  </section>
+</main>
+
+<script>
+  const search = document.querySelector('#question-search');
+  const groups = Array.from(document.querySelectorAll('.exercise-group'));
+  const cards = Array.from(document.querySelectorAll('.exercise'));
+  const searchable = cards.map(card => ({
+    card,
+    number: card.dataset.number,
+    text: Array.from(card.querySelectorAll('h3, .prompts')).map(node => node.textContent).join(' ').toLowerCase()
+  }));
+
+  function filterQuestions() {
+    const query = search.value.toLowerCase().trim().replace(/^#/, '');
+    const isNumber = /^\d+$/.test(query);
+    let matches = 0;
+    for (const item of searchable) {
+      const match = isNumber ? item.number === query : item.text.includes(query);
+      item.card.hidden = !match;
+      if (match) matches += 1;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('.exercise:not([hidden])');
+    document.querySelector('#matches').textContent = matches === 1 ? '1 exercise' : matches + ' exercises';
+  }
+
+  function revealLinkedQuestion() {
+    if (location.hash && search.value) {
+      search.value = '';
+      filterQuestions();
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  }
+
+  search.addEventListener('input', filterQuestions);
+  window.addEventListener('hashchange', revealLinkedQuestion);
+  search.closest('.jump').hidden = false;
+  filterQuestions();
+</script>
+</body>
+</html>
